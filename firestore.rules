@@ -1,0 +1,143 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/adminUsers/$(request.auth.uid))
+        && get(/databases/$(database)/documents/adminUsers/$(request.auth.uid)).data.role == 'admin'
+        && get(/databases/$(database)/documents/adminUsers/$(request.auth.uid)).data.isActive == true;
+    }
+
+    function isNonEmptyString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isOptionalString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidIndianMobile(val) {
+      return val is string && val.matches('^[6-9][0-9]{9}$');
+    }
+
+    function isValidBooking(data) {
+      let allowedKeys = [
+        'customerName',
+        'mobileNumber',
+        'pickupLocation',
+        'destination',
+        'travelDate',
+        'travelTime',
+        'tripType',
+        'passengers',
+        'additionalRequirements',
+        'status',
+        'createdAt'
+      ];
+      let requiredKeys = [
+        'customerName',
+        'mobileNumber',
+        'pickupLocation',
+        'destination',
+        'travelDate',
+        'travelTime',
+        'tripType',
+        'passengers',
+        'status'
+      ];
+
+      return data.keys().hasOnly(allowedKeys)
+        && data.keys().hasAll(requiredKeys)
+        && isNonEmptyString(data.customerName, 2, 120)
+        && isValidIndianMobile(data.mobileNumber)
+        && isNonEmptyString(data.pickupLocation, 2, 200)
+        && isNonEmptyString(data.destination, 2, 200)
+        && isNonEmptyString(data.travelDate, 8, 20)
+        && isNonEmptyString(data.travelTime, 3, 20)
+        && isNonEmptyString(data.tripType, 2, 120)
+        && data.passengers is int
+        && data.passengers >= 1
+        && data.passengers <= 50
+        && data.status == 'pending'
+        && isOptionalString(data, 'additionalRequirements', 1000);
+    }
+
+    function isValidEnquiry(data) {
+      let allowedKeys = [
+        'name',
+        'mobileNumber',
+        'email',
+        'subject',
+        'message',
+        'status',
+        'createdAt'
+      ];
+      let requiredKeys = [
+        'name',
+        'mobileNumber',
+        'subject',
+        'message',
+        'status'
+      ];
+
+      return data.keys().hasOnly(allowedKeys)
+        && data.keys().hasAll(requiredKeys)
+        && isNonEmptyString(data.name, 2, 120)
+        && isValidIndianMobile(data.mobileNumber)
+        && isOptionalString(data, 'email', 160)
+        && isNonEmptyString(data.subject, 2, 200)
+        && isNonEmptyString(data.message, 10, 2000)
+        && data.status == 'new';
+    }
+
+    // Admin role allowlist: users can only read their own record; never client-writable
+    match /adminUsers/{uid} {
+      allow read: if isSignedIn() && request.auth.uid == uid;
+      allow create, update, delete: if false;
+    }
+
+    // Publicly readable singleton configuration & homepage copy
+    match /companySettings/{documentId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /websiteContent/{documentId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Active catalog items are public; admins can read and manage all items
+    match /services/{serviceId} {
+      allow read: if isAdmin() || resource.data.isActive == true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /vehicles/{vehicleId} {
+      allow read: if isAdmin() || resource.data.isActive == true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Public users can create valid pending bookings; only active admins can read/manage
+    match /bookings/{bookingId} {
+      allow create: if isValidBooking(request.resource.data);
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Public users can create valid new enquiries; only active admins can read/manage
+    match /enquiries/{enquiryId} {
+      allow create: if isValidEnquiry(request.resource.data);
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Deny everything else by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
