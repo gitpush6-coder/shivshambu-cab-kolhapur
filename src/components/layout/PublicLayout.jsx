@@ -192,19 +192,19 @@ export default function PublicLayout() {
               className="inline-flex rounded-2xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B]"
             >
               <BrandLogo
-                surface="dark"
+                logoVariant="footer"
                 logoUrl={companySettings.logoUrl}
                 businessName={companySettings.name}
               />
             </button>
-            <p className="mt-5 font-serif text-xl italic text-[#FFF4D6]">
+            <p className="mt-5 font-display text-xl text-[#FFF4D6]">
               &ldquo;{companySettings.tagline}&rdquo;
             </p>
             <p className="mt-2 max-w-sm text-sm leading-relaxed text-purple-100/80">
               {companySettings.category} for {companySettings.businessType} in{' '}
               {companySettings.location}.
             </p>
-            <p className="mt-2 font-mono text-xs uppercase tracking-wider text-[#F59E0B]">
+            <p className="mt-2 font-display text-xs uppercase tracking-wider text-[#F59E0B]">
               {companySettings.serviceCoverage} &middot; {companySettings.operatingHours}
             </p>
             <div className="mt-6">
@@ -216,7 +216,7 @@ export default function PublicLayout() {
           </div>
 
           <div className="md:col-span-3">
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-widest text-[#F59E0B]">
+            <h3 className="font-display text-xs font-semibold uppercase tracking-widest text-[#F59E0B]">
               Explore
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-purple-100/90">
@@ -231,7 +231,7 @@ export default function PublicLayout() {
           </div>
 
           <div className="md:col-span-4">
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-widest text-[#F59E0B]">
+            <h3 className="font-display text-xs font-semibold uppercase tracking-widest text-[#F59E0B]">
               Direct Contact
             </h3>
             <ul className="mt-4 space-y-3.5 text-sm text-purple-100/90">
@@ -295,10 +295,10 @@ export default function PublicLayout() {
       >
         <a
           href={companySettings.primaryPhoneHref}
-          className="flex min-h-[48px] items-center justify-center gap-2 py-3 text-sm font-semibold text-[#3B0764] hover:bg-[#FAF7FC] transition-colors"
+          className="flex min-h-[48px] items-center justify-center gap-1.5 px-1 py-3 text-xs font-semibold text-[#3B0764] hover:bg-[#FAF7FC] sm:text-sm transition-colors"
         >
-          <Phone className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
-          <span>Call Now</span>
+          <Phone className="h-4 w-4 shrink-0 text-[#F59E0B]" aria-hidden="true" />
+          <span className="truncate">Call Now</span>
         </a>
         {hasWhatsApp && (
           <a
@@ -306,18 +306,18 @@ export default function PublicLayout() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat on WhatsApp"
-            className="flex min-h-[48px] items-center justify-center gap-2 border-l border-[#E9E3EF] py-3 text-sm font-semibold text-[#3B0764] hover:bg-[#FAF7FC] transition-colors"
+            className="flex min-h-[48px] items-center justify-center gap-1.5 border-l border-[#E9E3EF] px-1 py-3 text-xs font-semibold text-[#3B0764] hover:bg-[#FAF7FC] sm:text-sm transition-colors"
           >
-            <MessageCircle className="h-4 w-4 text-emerald-600" aria-hidden="true" />
-            <span>WhatsApp</span>
+            <MessageCircle className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+            <span className="truncate">WhatsApp</span>
           </a>
         )}
         <Link
           to="/book"
-          className="flex min-h-[48px] items-center justify-center gap-2 bg-[#F59E0B] py-3 text-sm font-semibold text-white hover:bg-[#D97706] transition-colors"
+          className="flex min-h-[48px] items-center justify-center gap-1.5 bg-[#F59E0B] px-1 py-3 text-xs font-semibold text-white hover:bg-[#D97706] sm:text-sm transition-colors"
         >
-          <CalendarCheck className="h-4 w-4" aria-hidden="true" />
-          <span>Book a Cab</span>
+          <CalendarCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span className="truncate">Book a Cab</span>
         </Link>
       </div>
     </div>

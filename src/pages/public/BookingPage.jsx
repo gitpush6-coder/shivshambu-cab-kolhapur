@@ -1,12 +1,14 @@
 import { useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { CalendarCheck, Phone, Clock, AlertCircle, Mail, ShieldCheck } from 'lucide-react';
+import { Phone, Clock, AlertCircle, Mail } from 'lucide-react';
 import Button from '../../components/common/Button';
 import SmartImage from '../../components/common/SmartImage';
 import { useSiteData } from '../../context/SiteDataContext';
 import { createBooking } from '../../services/bookingsService';
 import { BUSINESS_INFO } from '../../utils/constants';
 import { normalizeIndianMobile } from '../../utils/validation';
+import bookingCalendarIcon from '../../assets/icons/booking-calendar.png';
+import safetyShieldIcon from '../../assets/icons/safety-shield.png';
 
 function getIndiaTodayString() {
   return new Intl.DateTimeFormat('en-CA', {
@@ -32,11 +34,10 @@ const FALLBACK_TRIP_TYPES = [
   'Round-Trip Cab Service',
   'Airport Transfer Service',
   'Family & Group Travel',
-  'Corporate Travel',
 ];
 
 export default function BookingPage() {
-  const { services } = useSiteData();
+  const { services, companySettings } = useSiteData();
   const [searchParams] = useSearchParams();
   const paramTripType = searchParams.get('tripType');
 
@@ -128,6 +129,27 @@ export default function BookingPage() {
     return nextErrors;
   };
 
+  const FIELD_ORDER = [
+    'customerName',
+    'mobileNumber',
+    'pickupLocation',
+    'destination',
+    'travelDate',
+    'travelTime',
+    'tripType',
+    'passengers',
+    'additionalRequirements',
+  ];
+
+  const focusFirstInvalidField = (nextErrors) => {
+    const firstKey = FIELD_ORDER.find((key) => Boolean(nextErrors[key]));
+    if (!firstKey) return;
+    const el = document.getElementById(firstKey);
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.focus({ preventScroll: true });
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (inFlightRef.current || submitting) return;
@@ -135,6 +157,7 @@ export default function BookingPage() {
     const nextErrors = validate();
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
+      focusFirstInvalidField(nextErrors);
       return;
     }
 
@@ -174,13 +197,13 @@ export default function BookingPage() {
   return (
     <div className="bg-white">
       {/* Focused Workspace Header */}
-      <section className="border-b border-[#E9E3EF] bg-[#FAF7FC] py-10 sm:py-12">
+      <section className="border-b border-[#E9E3EF] bg-[#FAF7FC] py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#F59E0B]">
+          <span className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-[#F59E0B]">
             Trip Request
           </span>
-          <h1 className="mt-2 font-display text-3xl font-extrabold text-[#3B0764] sm:text-5xl">
-            Book a <span className="font-serif italic font-semibold text-[#F59E0B]">Cab</span>
+          <h1 className="mt-2 font-display text-3xl font-normal text-[#3B0764] sm:text-5xl">
+            Book a <span className="font-display text-[#F59E0B]">Cab</span>
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-[#716B78] sm:text-base">
             Complete the trip details below. Our Kolhapur travel desk reviews every request before
@@ -203,7 +226,7 @@ export default function BookingPage() {
                     <span className="inline-flex rounded-full bg-[#FFF4D6] px-3 py-1 text-xs font-semibold text-[#F59E0B]">
                       Pending &mdash; Not Yet Confirmed
                     </span>
-                    <h2 className="mt-3 font-display text-2xl font-bold text-[#3B0764]">
+                    <h2 className="mt-3 font-display text-2xl font-normal text-[#3B0764]">
                       Booking Request Received
                     </h2>
                     <p className="mt-2 text-sm leading-relaxed text-[#716B78]">
@@ -239,11 +262,16 @@ export default function BookingPage() {
                     <span>{submitError}</span>
                   </div>
                 )}
-                {/* Group 1: Contact Details */}
+                {/* Group 01: Passenger Contact */}
                 <div>
-                  <h2 className="font-display text-base font-bold text-[#3B0764]">
-                    1. Passenger Contact
-                  </h2>
+                  <div className="flex items-center gap-2.5">
+                    <span className="font-display text-xs uppercase tracking-[0.18em] text-[#F59E0B]">
+                      01
+                    </span>
+                    <h2 className="font-display text-lg font-normal text-[#3B0764]">
+                      Passenger Contact
+                    </h2>
+                  </div>
                   <div className="mt-4 grid gap-5 sm:grid-cols-2">
                     <div>
                       <label
@@ -295,11 +323,16 @@ export default function BookingPage() {
                   </div>
                 </div>
 
-                {/* Group 2: Route & Schedule */}
+                {/* Group 02: Route & Schedule */}
                 <div className="border-t border-[#E9E3EF] pt-6">
-                  <h2 className="font-display text-base font-bold text-[#3B0764]">
-                    2. Route &amp; Schedule
-                  </h2>
+                  <div className="flex items-center gap-2.5">
+                    <span className="font-display text-xs uppercase tracking-[0.18em] text-[#F59E0B]">
+                      02
+                    </span>
+                    <h2 className="font-display text-lg font-normal text-[#3B0764]">
+                      Route &amp; Schedule
+                    </h2>
+                  </div>
                   <div className="mt-4 grid gap-5 sm:grid-cols-2">
                     <div>
                       <label
@@ -398,11 +431,16 @@ export default function BookingPage() {
                   </div>
                 </div>
 
-                {/* Group 3: Trip Preferences */}
+                {/* Group 03: Trip Preferences */}
                 <div className="border-t border-[#E9E3EF] pt-6">
-                  <h2 className="font-display text-base font-bold text-[#3B0764]">
-                    3. Trip Preferences
-                  </h2>
+                  <div className="flex items-center gap-2.5">
+                    <span className="font-display text-xs uppercase tracking-[0.18em] text-[#F59E0B]">
+                      03
+                    </span>
+                    <h2 className="font-display text-lg font-normal text-[#3B0764]">
+                      Trip Preferences
+                    </h2>
+                  </div>
                   <div className="mt-4 grid gap-5 sm:grid-cols-2">
                     <div>
                       <label
@@ -488,7 +526,12 @@ export default function BookingPage() {
                     Submitting a request does not automatically confirm a booking.
                   </p>
                   <Button type="submit" size="lg" disabled={submitting} className="w-full sm:w-auto">
-                    <CalendarCheck className="h-4 w-4" />
+                    <img
+                      src={bookingCalendarIcon}
+                      alt=""
+                      aria-hidden="true"
+                      className="h-4 w-4 object-contain brightness-0 invert"
+                    />
                     {submitting ? 'Submitting Request...' : 'Submit Booking Request'}
                   </Button>
                 </div>
@@ -496,44 +539,102 @@ export default function BookingPage() {
             )}
           </div>
 
-          {/* Sticky Travel Desk Sidebar */}
-          <aside className="lg:col-span-4">
-            <div className="sticky top-24 overflow-hidden rounded-3xl border border-[#E9E3EF] bg-[#FAF7FC]">
-              <SmartImage
-                src="/assets/images/misty-hills-road.jpg"
-                alt="Scenic hill road"
-                containerClassName="h-40 w-full"
-              />
-              <div className="p-6">
-                <div className="flex items-center gap-2 text-[#3B0764]">
-                  <ShieldCheck className="h-5 w-5 text-[#F59E0B]" />
-                  <h2 className="font-display text-base font-bold">Direct Travel Desk</h2>
-                </div>
-                <p className="mt-2 text-sm leading-relaxed text-[#716B78]">
-                  Prefer to speak directly with our team? Reach us on our verified numbers.
+          {/* Sticky Live Summary & Travel Desk Sidebar */}
+          <aside className="space-y-6 lg:col-span-4">
+            <div className="lg:sticky lg:top-24 space-y-6">
+              {/* Live Trip Request Summary (Read-Only) */}
+              <div
+                aria-label="Live Trip Request Summary"
+                className="rounded-2xl border border-[#E9E3EF] bg-[#FAF7FC] p-6"
+              >
+                <span className="font-display text-xs uppercase tracking-[0.18em] text-[#F59E0B]">
+                  Live Summary
+                </span>
+                <h2 className="mt-1.5 font-display text-xl font-normal text-[#3B0764]">
+                  Trip Request Summary
+                </h2>
+                <dl className="mt-4 divide-y divide-[#E9E3EF] text-sm">
+                  <div className="flex items-start justify-between gap-4 py-2.5">
+                    <dt className="text-xs uppercase tracking-wider text-[#716B78]">Trip Type</dt>
+                    <dd className="text-right text-[#211A2B]">
+                      {selectedTripType || 'Select a service'}
+                    </dd>
+                  </div>
+                  <div className="flex items-start justify-between gap-4 py-2.5">
+                    <dt className="text-xs uppercase tracking-wider text-[#716B78]">Pickup</dt>
+                    <dd className="max-w-[60%] break-words text-right text-[#211A2B]">
+                      {form.pickupLocation.trim() || 'Not specified yet'}
+                    </dd>
+                  </div>
+                  <div className="flex items-start justify-between gap-4 py-2.5">
+                    <dt className="text-xs uppercase tracking-wider text-[#716B78]">Drop</dt>
+                    <dd className="max-w-[60%] break-words text-right text-[#211A2B]">
+                      {form.destination.trim() || 'Not specified yet'}
+                    </dd>
+                  </div>
+                  <div className="flex items-start justify-between gap-4 py-2.5">
+                    <dt className="text-xs uppercase tracking-wider text-[#716B78]">Travel Date</dt>
+                    <dd className="text-right text-[#211A2B]">
+                      {form.travelDate || 'Not selected yet'}
+                    </dd>
+                  </div>
+                  <div className="flex items-start justify-between gap-4 py-2.5">
+                    <dt className="text-xs uppercase tracking-wider text-[#716B78]">Passengers</dt>
+                    <dd className="text-right text-[#211A2B]">
+                      {form.passengers
+                        ? `${form.passengers} passenger${String(form.passengers) === '1' ? '' : 's'}`
+                        : '1 passenger'}
+                    </dd>
+                  </div>
+                </dl>
+                <p className="mt-3 text-xs leading-relaxed text-[#716B78]">
+                  Preview only — final coordination follows direct contact from our travel desk.
                 </p>
-                <div className="mt-4 space-y-2.5 text-sm font-semibold text-[#3B0764]">
-                  <a
-                    href={BUSINESS_INFO.primaryPhoneHref}
-                    className="flex items-center gap-2.5 rounded-xl border border-[#E9E3EF] bg-white px-3.5 py-2.5 hover:border-[#F59E0B] transition-colors"
-                  >
-                    <Phone className="h-4 w-4 text-[#F59E0B]" />
-                    <span>{BUSINESS_INFO.primaryPhone}</span>
-                  </a>
-                  <a
-                    href={BUSINESS_INFO.secondaryPhoneHref}
-                    className="flex items-center gap-2.5 rounded-xl border border-[#E9E3EF] bg-white px-3.5 py-2.5 hover:border-[#F59E0B] transition-colors"
-                  >
-                    <Phone className="h-4 w-4 text-[#F59E0B]" />
-                    <span>{BUSINESS_INFO.secondaryPhone}</span>
-                  </a>
-                  <a
-                    href={BUSINESS_INFO.emailHref}
-                    className="flex items-center gap-2.5 rounded-xl border border-[#E9E3EF] bg-white px-3.5 py-2.5 hover:border-[#F59E0B] break-all transition-colors"
-                  >
-                    <Mail className="h-4 w-4 shrink-0 text-[#F59E0B]" />
-                    <span className="truncate">{BUSINESS_INFO.email}</span>
-                  </a>
+              </div>
+
+              {/* Direct Travel Desk */}
+              <div className="overflow-hidden rounded-2xl border border-[#E9E3EF] bg-[#FAF7FC]">
+                <SmartImage
+                  src="/assets/images/misty-hills-road.jpg"
+                  alt="Scenic hill road"
+                  containerClassName="h-36 w-full"
+                />
+                <div className="p-6">
+                  <div className="flex items-center gap-2 text-[#3B0764]">
+                    <img
+                      src={safetyShieldIcon}
+                      alt=""
+                      aria-hidden="true"
+                      className="h-5 w-5 object-contain"
+                    />
+                    <h2 className="font-display text-base font-normal">Direct Travel Desk</h2>
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-[#716B78]">
+                    Prefer to speak directly with our team? Reach us on our verified numbers.
+                  </p>
+                  <div className="mt-4 space-y-2.5 text-sm text-[#3B0764]">
+                    <a
+                      href={companySettings.primaryPhoneHref || BUSINESS_INFO.primaryPhoneHref}
+                      className="flex items-center gap-2.5 rounded-xl border border-[#E9E3EF] bg-white px-3.5 py-2.5 hover:border-[#F59E0B] transition-colors"
+                    >
+                      <Phone className="h-4 w-4 text-[#F59E0B]" />
+                      <span>{companySettings.primaryPhone || BUSINESS_INFO.primaryPhone}</span>
+                    </a>
+                    <a
+                      href={companySettings.secondaryPhoneHref || BUSINESS_INFO.secondaryPhoneHref}
+                      className="flex items-center gap-2.5 rounded-xl border border-[#E9E3EF] bg-white px-3.5 py-2.5 hover:border-[#F59E0B] transition-colors"
+                    >
+                      <Phone className="h-4 w-4 text-[#F59E0B]" />
+                      <span>{companySettings.secondaryPhone || BUSINESS_INFO.secondaryPhone}</span>
+                    </a>
+                    <a
+                      href={companySettings.emailHref || BUSINESS_INFO.emailHref}
+                      className="flex items-center gap-2.5 rounded-xl border border-[#E9E3EF] bg-white px-3.5 py-2.5 hover:border-[#F59E0B] break-all transition-colors"
+                    >
+                      <Mail className="h-4 w-4 shrink-0 text-[#F59E0B]" />
+                      <span className="truncate">{companySettings.email || BUSINESS_INFO.email}</span>
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>

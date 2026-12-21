@@ -190,7 +190,7 @@ export default function AdminBookingsPage() {
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="rounded-full bg-[#F4ECFA] px-3 py-1 font-mono text-xs font-semibold text-[#3B0764]">
+          <span className="rounded-full bg-[#F4ECFA] px-3 py-1 font-display text-xs font-semibold text-[#3B0764]">
             {filteredBookings.length} / {bookings.length} shown
           </span>
           <Button
@@ -275,7 +275,7 @@ export default function AdminBookingsPage() {
           <div className="hidden overflow-hidden rounded-2xl border border-[#E9E3EF] bg-white shadow-xs lg:block">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-[#E9E3EF] bg-[#FAF7FC] font-mono text-[11px] uppercase tracking-wider text-[#716B78]">
+                <thead className="border-b border-[#E9E3EF] bg-[#FAF7FC] font-display text-[11px] uppercase tracking-wider text-[#716B78]">
                   <tr>
                     <th className="px-4 py-3.5">Customer</th>
                     <th className="px-4 py-3.5">Route</th>
@@ -432,7 +432,7 @@ export default function AdminBookingsPage() {
 
             <dl className="mt-5 grid gap-4 rounded-xl border border-[#E9E3EF] bg-[#FAF7FC] p-4 text-sm sm:grid-cols-2">
               <div>
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-[#716B78]">
+                <dt className="font-display text-[11px] uppercase tracking-wider text-[#716B78]">
                   Mobile Number
                 </dt>
                 <dd className="mt-1 font-semibold text-[#3B0764]">
@@ -451,7 +451,7 @@ export default function AdminBookingsPage() {
               </div>
 
               <div>
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-[#716B78]">
+                <dt className="font-display text-[11px] uppercase tracking-wider text-[#716B78]">
                   Trip Type &amp; Passengers
                 </dt>
                 <dd className="mt-1 font-medium text-[#211A2B]">
@@ -461,7 +461,7 @@ export default function AdminBookingsPage() {
               </div>
 
               <div>
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-[#716B78]">
+                <dt className="font-display text-[11px] uppercase tracking-wider text-[#716B78]">
                   Pickup Location
                 </dt>
                 <dd className="mt-1 font-medium text-[#211A2B]">
@@ -470,7 +470,7 @@ export default function AdminBookingsPage() {
               </div>
 
               <div>
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-[#716B78]">
+                <dt className="font-display text-[11px] uppercase tracking-wider text-[#716B78]">
                   Destination
                 </dt>
                 <dd className="mt-1 font-medium text-[#211A2B]">
@@ -479,7 +479,7 @@ export default function AdminBookingsPage() {
               </div>
 
               <div>
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-[#716B78]">
+                <dt className="font-display text-[11px] uppercase tracking-wider text-[#716B78]">
                   Travel Date &amp; Time
                 </dt>
                 <dd className="mt-1 font-medium text-[#211A2B]">
@@ -488,7 +488,7 @@ export default function AdminBookingsPage() {
               </div>
 
               <div>
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-[#716B78]">
+                <dt className="font-display text-[11px] uppercase tracking-wider text-[#716B78]">
                   Last Updated
                 </dt>
                 <dd className="mt-1 text-xs text-[#716B78]">
@@ -497,7 +497,7 @@ export default function AdminBookingsPage() {
               </div>
 
               <div className="sm:col-span-2">
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-[#716B78]">
+                <dt className="font-display text-[11px] uppercase tracking-wider text-[#716B78]">
                   Additional Requirements
                 </dt>
                 <dd className="mt-1 text-sm text-[#211A2B]">
@@ -528,7 +528,7 @@ export default function AdminBookingsPage() {
               <div>
                 <label
                   htmlFor="booking-status-select"
-                  className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#3B0764]"
+                  className="block font-display text-[11px] font-semibold uppercase tracking-wider text-[#3B0764]"
                 >
                   Booking Status
                 </label>
@@ -549,7 +549,7 @@ export default function AdminBookingsPage() {
               <div>
                 <label
                   htmlFor="booking-admin-notes"
-                  className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#3B0764]"
+                  className="block font-display text-[11px] font-semibold uppercase tracking-wider text-[#3B0764]"
                 >
                   Admin Notes (Internal)
                 </label>

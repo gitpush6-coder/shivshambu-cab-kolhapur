@@ -303,13 +303,13 @@ export default function AdminVehiclesPage() {
 
       {/* Counts Bar */}
       <div className="flex flex-wrap items-center gap-3">
-        <span className="rounded-full bg-[#F4ECFA] px-3.5 py-1 font-mono text-xs font-semibold text-[#3B0764]">
+        <span className="rounded-full bg-[#F4ECFA] px-3.5 py-1 font-display text-xs font-semibold text-[#3B0764]">
           Total: {counts.total}
         </span>
-        <span className="rounded-full bg-emerald-50 px-3.5 py-1 font-mono text-xs font-semibold text-emerald-800">
+        <span className="rounded-full bg-emerald-50 px-3.5 py-1 font-display text-xs font-semibold text-emerald-800">
           Active: {counts.active}
         </span>
-        <span className="rounded-full bg-gray-100 px-3.5 py-1 font-mono text-xs font-semibold text-gray-700">
+        <span className="rounded-full bg-gray-100 px-3.5 py-1 font-display text-xs font-semibold text-gray-700">
           Inactive: {counts.inactive}
         </span>
       </div>
@@ -405,7 +405,7 @@ export default function AdminVehiclesPage() {
                     >
                       {isActive ? 'Active' : 'Inactive'}
                     </span>
-                    <span className="rounded-full bg-[#24033F]/85 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-white backdrop-blur-xs">
+                    <span className="rounded-full bg-[#24033F]/85 px-2.5 py-0.5 font-display text-[11px] font-semibold text-white backdrop-blur-xs">
                       Order: {vehicle.sortOrder ?? 0}
                     </span>
                   </div>

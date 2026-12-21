@@ -24,7 +24,7 @@ export default function ProtectedRoute() {
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-[#716B78]">
             Admin pages are locked until Firebase Authentication and Firestore are configured in{' '}
-            <code className="rounded bg-[#FAF7FC] px-1.5 py-0.5 font-mono text-xs text-[#3B0764]">
+            <code className="rounded bg-[#FAF7FC] px-1.5 py-0.5 font-display text-xs text-[#3B0764]">
               .env
             </code>
             .

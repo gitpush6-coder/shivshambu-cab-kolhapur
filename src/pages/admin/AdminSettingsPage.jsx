@@ -179,7 +179,7 @@ export default function AdminSettingsPage() {
       {/* Info Note when doc not yet created */}
       {!loading && !loadError && !docExists && (
         <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          Firestore document <code className="font-mono text-xs">companySettings/main</code> has not
+          Firestore document <code className="font-display text-xs">companySettings/main</code> has not
           been saved yet. Fields below are prefilled from verified baseline constants; click{' '}
           <strong>Save Settings</strong> to persist them.
         </div>

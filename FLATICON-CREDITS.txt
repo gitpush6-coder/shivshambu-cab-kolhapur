@@ -1,0 +1,92 @@
+FLATICON ATTRIBUTION RECORDS — SHIVSHAMBU CAB KOLHAPUR
+Status: UNRESOLVED — Automated verification blocked (flaticon.com HTTP 403 to script requests, no search-index match for icon IDs, and Chrome remote debugging unavailable for browser subagent). Do NOT add footer attribution or integrate icons until verified.
+
+1.
+Filename: taxi-car.png
+Icon ID: 9851669
+Author ID: 670
+Author name: UNRESOLVED
+Author profile URL: UNRESOLVED
+Permanent icon source URL: UNRESOLVED
+Licence type: UNRESOLVED
+
+2.
+Filename: clock-24-hours.png
+Icon ID: 654994
+Author ID: 269
+Author name: UNRESOLVED
+Author profile URL: UNRESOLVED
+Permanent icon source URL: UNRESOLVED
+Licence type: UNRESOLVED
+
+3.
+Filename: location-route.png
+Icon ID: 6491443
+Author ID: 2241
+Author name: UNRESOLVED
+Author profile URL: UNRESOLVED
+Permanent icon source URL: UNRESOLVED
+Licence type: UNRESOLVED
+
+4.
+Filename: airport-transfer.png
+Icon ID: 17876686
+Author ID: 808
+Author name: UNRESOLVED
+Author profile URL: UNRESOLVED
+Permanent icon source URL: UNRESOLVED
+Licence type: UNRESOLVED
+
+5.
+Filename: outstation-journey.png
+Icon ID: 2802409
+Author ID: 670
+Author name: UNRESOLVED
+Author profile URL: UNRESOLVED
+Permanent icon source URL: UNRESOLVED
+Licence type: UNRESOLVED
+
+6.
+Filename: family-travel.png
+Icon ID: 15305331
+Author ID: 429
+Author name: UNRESOLVED
+Author profile URL: UNRESOLVED
+Permanent icon source URL: UNRESOLVED
+Licence type: UNRESOLVED
+
+7.
+Filename: corporate-travel.png
+Icon ID: 17693349
+Author ID: 6829
+Author name: UNRESOLVED
+Author profile URL: UNRESOLVED
+Permanent icon source URL: UNRESOLVED
+Licence type: UNRESOLVED
+
+8.
+Filename: booking-calendar.png
+Icon ID: 2460737
+Author ID: 448
+Author name: UNRESOLVED
+Author profile URL: UNRESOLVED
+Permanent icon source URL: UNRESOLVED
+Licence type: UNRESOLVED
+
+9.
+Filename: safety-shield.png
+Icon ID: 1962520
+Author ID: 222
+Author name: UNRESOLVED
+Author profile URL: UNRESOLVED
+Permanent icon source URL: UNRESOLVED
+Licence type: UNRESOLVED
+
+10.
+Filename: travel-luggage.png
+Icon ID: 2189971
+Author ID: 381
+Author name: UNRESOLVED
+Author profile URL: UNRESOLVED
+Permanent icon source URL: UNRESOLVED
+Licence type: UNRESOLVED

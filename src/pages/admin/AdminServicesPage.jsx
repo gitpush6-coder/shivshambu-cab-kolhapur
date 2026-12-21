@@ -268,13 +268,13 @@ export default function AdminServicesPage() {
 
       {/* Counts Bar */}
       <div className="flex flex-wrap items-center gap-3">
-        <span className="rounded-full bg-[#F4ECFA] px-3.5 py-1 font-mono text-xs font-semibold text-[#3B0764]">
+        <span className="rounded-full bg-[#F4ECFA] px-3.5 py-1 font-display text-xs font-semibold text-[#3B0764]">
           Total: {counts.total}
         </span>
-        <span className="rounded-full bg-emerald-50 px-3.5 py-1 font-mono text-xs font-semibold text-emerald-800 ring-1 ring-inset ring-emerald-600/20">
+        <span className="rounded-full bg-emerald-50 px-3.5 py-1 font-display text-xs font-semibold text-emerald-800 ring-1 ring-inset ring-emerald-600/20">
           Active: {counts.active}
         </span>
-        <span className="rounded-full bg-slate-100 px-3.5 py-1 font-mono text-xs font-semibold text-slate-700 ring-1 ring-inset ring-slate-500/20">
+        <span className="rounded-full bg-slate-100 px-3.5 py-1 font-display text-xs font-semibold text-slate-700 ring-1 ring-inset ring-slate-500/20">
           Inactive: {counts.inactive}
         </span>
       </div>
@@ -357,7 +357,7 @@ export default function AdminServicesPage() {
                   >
                     {active ? 'Active' : 'Inactive'}
                   </span>
-                  <span className="absolute right-3 top-3 rounded-full bg-[#24033F]/85 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-white">
+                  <span className="absolute right-3 top-3 rounded-full bg-[#24033F]/85 px-2.5 py-0.5 font-display text-[11px] font-semibold text-white">
                     Order #{service.sortOrder ?? 0}
                   </span>
                 </div>
@@ -458,7 +458,7 @@ export default function AdminServicesPage() {
               <div>
                 <label
                   htmlFor="service-title"
-                  className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#3B0764]"
+                  className="block font-display text-[11px] font-semibold uppercase tracking-wider text-[#3B0764]"
                 >
                   Service Title *
                 </label>
@@ -475,7 +475,7 @@ export default function AdminServicesPage() {
               <div>
                 <label
                   htmlFor="service-desc"
-                  className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#3B0764]"
+                  className="block font-display text-[11px] font-semibold uppercase tracking-wider text-[#3B0764]"
                 >
                   Short Description *
                 </label>
@@ -492,7 +492,7 @@ export default function AdminServicesPage() {
               <div>
                 <label
                   htmlFor="service-image-url"
-                  className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#3B0764]"
+                  className="block font-display text-[11px] font-semibold uppercase tracking-wider text-[#3B0764]"
                 >
                   External HTTPS Image URL (Optional)
                 </label>
@@ -521,7 +521,7 @@ export default function AdminServicesPage() {
                 <div>
                   <label
                     htmlFor="service-sort-order"
-                    className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#3B0764]"
+                    className="block font-display text-[11px] font-semibold uppercase tracking-wider text-[#3B0764]"
                   >
                     Sort Order *
                   </label>

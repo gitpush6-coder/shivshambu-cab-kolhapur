@@ -77,35 +77,33 @@ export function useScrollVideoScrub() {
     const stage = stageRef.current;
     if (!stage) return;
 
-    // Scene 1 (0.00 -> 0.36): Headline + tagline + CTAs exit smoothly upward
+    // Slide 1 (0.00 -> 0.36): Booking Banner visible immediately, exits smoothly upward
     const s1Exit = clamp01((p - 0.12) / 0.24);
     const s1Opacity = 1 - s1Exit;
-    const s1Y = -s1Exit * 44;
-    const s1TagY = -s1Exit * 62;
+    const s1Y = -s1Exit * 40;
 
     // Scroll indicator fades out immediately on scroll
     const cueOpacity = clamp01(1 - p / 0.09);
 
-    // Scene 2 (0.32 -> 0.74): Camera pull-back narrative
+    // Slide 2 (0.32 -> 0.74): "Your Trusted Travel Partner" + CTAs
     const s2Opacity = bandOpacity(p, 0.32, 0.43, 0.65, 0.75);
     const s2Y = (1 - clamp01((p - 0.32) / 0.12)) * 28 - clamp01((p - 0.65) / 0.1) * 24;
 
-    // Stage 3 (0.72 -> 1.00): Keep cinematic road visible, deepen purple scrim subtly, reveal HeroTripPanel
-    const bookingOpacity = clamp01((p - 0.72) / 0.14);
-    const bookingY = (1 - clamp01((p - 0.72) / 0.16)) * 32;
+    // Slide 3 (0.72 -> 1.00): "Every road from Kolhapur, coordinated personally."
+    const s3Opacity = clamp01((p - 0.72) / 0.14);
+    const s3Y = (1 - clamp01((p - 0.72) / 0.16)) * 32;
     const stage3Scrim = clamp01((p - 0.7) / 0.2);
 
     stage.style.setProperty('--s1-opacity', s1Opacity.toFixed(4));
     stage.style.setProperty('--s1-y', `${s1Y.toFixed(2)}px`);
-    stage.style.setProperty('--s1-tag-y', `${s1TagY.toFixed(2)}px`);
     stage.style.setProperty('--s1-pe', s1Opacity > 0.2 ? 'auto' : 'none');
     stage.style.setProperty('--cue-opacity', cueOpacity.toFixed(4));
     stage.style.setProperty('--s2-opacity', s2Opacity.toFixed(4));
     stage.style.setProperty('--s2-y', `${s2Y.toFixed(2)}px`);
-    stage.style.setProperty('--booking-opacity', bookingOpacity.toFixed(4));
-    stage.style.setProperty('--booking-y', `${bookingY.toFixed(2)}px`);
-    stage.style.setProperty('--booking-pe', bookingOpacity > 0.2 ? 'auto' : 'none');
-    stage.style.setProperty('--stage3-scrim', (stage3Scrim * 0.45).toFixed(4));
+    stage.style.setProperty('--s2-pe', s2Opacity > 0.2 ? 'auto' : 'none');
+    stage.style.setProperty('--s3-opacity', s3Opacity.toFixed(4));
+    stage.style.setProperty('--s3-y', `${s3Y.toFixed(2)}px`);
+    stage.style.setProperty('--stage3-scrim', (stage3Scrim * 0.35).toFixed(4));
 
     const chapter = p < 0.34 ? 0 : p < 0.73 ? 1 : 2;
     if (chapter !== lastChapterRef.current) {

@@ -13,10 +13,10 @@
   --color-text-muted: #716B78;
   --color-border-soft: #E9E3EF;
 
-  --font-display: "Playfair Display", ui-serif, Georgia, serif;
-  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Gilda Display", ui-serif, Georgia, serif;
+  --font-serif: "Gilda Display", ui-serif, Georgia, serif;
+  --font-mono: "Gilda Display", ui-serif, Georgia, serif;
+  --font-sans: "Gilda Display", ui-serif, Georgia, serif;
 }
 
 @layer base {

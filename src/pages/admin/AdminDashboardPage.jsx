@@ -201,7 +201,7 @@ export default function AdminDashboardPage() {
               className="flex items-center justify-between rounded-2xl border border-[#E9E3EF] bg-white p-5 shadow-xs"
             >
               <div>
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#716B78]">
+                <p className="font-display text-[11px] font-semibold uppercase tracking-wider text-[#716B78]">
                   {card.label}
                 </p>
                 <p className="mt-2 font-display text-3xl font-bold text-[#211A2B]">

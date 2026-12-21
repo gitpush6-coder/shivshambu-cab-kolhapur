@@ -3,17 +3,11 @@ import {
   Mail,
   ArrowRight,
   Car,
-  Clock,
-  MapPin,
-  ShieldCheck,
   Users,
-  CalendarCheck,
   PhoneCall,
-  CheckCircle2,
   MessageCircle,
 } from 'lucide-react';
 import CinematicScrollHero from '../../components/hero/CinematicScrollHero';
-import HeroTripPanel from '../../components/hero/HeroTripPanel';
 import Button from '../../components/common/Button';
 import SmartImage from '../../components/common/SmartImage';
 import Reveal from '../../components/common/Reveal';
@@ -21,6 +15,11 @@ import { useSiteData } from '../../context/SiteDataContext';
 import { FLEET_MODELS } from '../../utils/constants';
 import { resolveVehicleImage } from '../../utils/vehicleImages';
 import { formatWhatsAppUrl } from '../../utils/validation';
+import clock24Icon from '../../assets/icons/clock-24-hours.png';
+import taxiCarIcon from '../../assets/icons/taxi-car.png';
+import locationRouteIcon from '../../assets/icons/location-route.png';
+import bookingCalendarIcon from '../../assets/icons/booking-calendar.png';
+import safetyShieldIcon from '../../assets/icons/safety-shield.png';
 
 function safeHttpsOrLocal(url, fallback) {
   if (typeof url === 'string') {
@@ -36,7 +35,7 @@ const BOOKING_STEPS = [
     title: 'Submit Your Trip Request',
     description:
       'Share your pickup location, destination, travel date, time, and passenger count online.',
-    icon: CalendarCheck,
+    iconSrc: bookingCalendarIcon,
   },
   {
     step: '02',
@@ -50,7 +49,7 @@ const BOOKING_STEPS = [
     title: 'Booking Confirmation Follows',
     description:
       'A booking remains pending until confirmed after direct coordination—never automatically on submit.',
-    icon: CheckCircle2,
+    iconSrc: safetyShieldIcon,
   },
 ];
 
@@ -95,18 +94,18 @@ export default function HomePage({ vehicles = [] }) {
       title: `${companySettings.operatingHours} Availability`,
       description:
         'Round-the-clock travel support for early morning departures, late arrivals, and scheduled journeys.',
-      icon: Clock,
+      iconSrc: clock24Icon,
     },
     {
       title: 'Multiple Vehicle Options',
       description: `Choose from ${fleetList.length} verified vehicle models spanning hatchbacks, sedans, MPVs, and group travellers.`,
-      icon: Car,
+      iconSrc: taxiCarIcon,
     },
     {
       title: companySettings.serviceCoverage,
       description:
         'Dedicated cab, taxi, and car rental coverage from Kolhapur across all of Maharashtra.',
-      icon: MapPin,
+      iconSrc: locationRouteIcon,
     },
     {
       title: 'Direct Owner Contact',
@@ -123,16 +122,16 @@ export default function HomePage({ vehicles = [] }) {
       {/* Section B (Connected Reveal): Explore Our Fleet — 9 Verified Models */}
       <section
         id="fleet"
-        className="relative z-20 bg-white pb-20 pt-10 sm:pb-24 sm:pt-12"
+        className="relative z-20 scroll-mt-20 bg-white py-14 sm:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E9E3EF] pb-6">
             <div>
-              <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#F59E0B]">
+              <span className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-[#F59E0B]">
                 01 / Available Fleet
               </span>
-              <h2 className="mt-2 font-display text-3xl font-extrabold text-[#3B0764] sm:text-4xl">
+              <h2 className="mt-2 font-display text-3xl font-normal text-[#3B0764] sm:text-4xl">
                 Explore Our Fleet
               </h2>
               <p className="mt-2 max-w-2xl text-sm text-[#716B78]">
@@ -151,9 +150,10 @@ export default function HomePage({ vehicles = [] }) {
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {fleetList.map((vehicle, idx) => {
             const vehicleImage = resolveVehicleImage(vehicle);
+            const indexLabel = String(idx + 1).padStart(2, '0');
             return (
               <Reveal key={vehicle.id} delay={(idx % 3) * 80}>
-                <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E9E3EF] bg-white shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#6D28A8]/45 hover:shadow-lg">
+                <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#E9E3EF] bg-white transition-colors duration-300 hover:border-[#6D28A8]/50">
                   <div className="relative overflow-hidden bg-[#FAF7FC]">
                     <SmartImage
                       src={vehicleImage}
@@ -163,24 +163,24 @@ export default function HomePage({ vehicles = [] }) {
                       fallbackIcon={Car}
                       fallbackText={`${vehicle.name}`}
                     />
-                    {vehicle.category && (
-                      <span className="absolute left-3 top-3 rounded-full bg-[#24033F]/90 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-xs">
-                        {vehicle.category}
-                      </span>
-                    )}
                   </div>
 
-                  <div className="flex flex-1 flex-col justify-between p-6">
-                    <div>
-                      <h3 className="font-display text-xl font-bold text-[#3B0764]">
-                        {vehicle.name}
-                      </h3>
-                      <p className="mt-1.5 text-xs font-medium text-[#716B78]">
-                        Seating capacity: {vehicle.seatingCapacity || 'As per vehicle model'}
-                      </p>
+                  <div className="flex flex-1 flex-col p-6">
+                    <div className="flex items-center justify-between gap-2 text-xs uppercase tracking-[0.16em]">
+                      <span className="text-[#F59E0B]">{indexLabel}</span>
+                      {vehicle.category && (
+                        <span className="text-[#716B78]">{vehicle.category}</span>
+                      )}
                     </div>
 
-                    <div className="mt-5 border-t border-[#E9E3EF] pt-4">
+                    <h3 className="mt-2 font-display text-xl font-normal text-[#3B0764]">
+                      {vehicle.name}
+                    </h3>
+                    <p className="mt-1.5 pb-5 text-xs text-[#716B78]">
+                      Seating capacity: {vehicle.seatingCapacity || 'As per vehicle model'}
+                    </p>
+
+                    <div className="mt-auto border-t border-[#E9E3EF] pt-4">
                       <Button to="/book" variant="outline" size="sm" className="w-full">
                         Request {vehicle.name}
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -196,34 +196,34 @@ export default function HomePage({ vehicles = [] }) {
       </section>
 
       {/* Section A: Travel With Confidence — Editorial Brand Introduction */}
-      <section className="border-t border-[#E9E3EF] bg-[#FAF7FC]/60 py-16 sm:py-20">
+      <section className="border-t border-[#E9E3EF] bg-[#FAF7FC]/60 py-14 sm:py-20">
         <div className="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
           <Reveal className="lg:col-span-5">
-            <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#F59E0B]">
+            <span className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-[#F59E0B]">
               02 / Travel With Confidence
             </span>
-            <h2 className="mt-2.5 font-display text-3xl font-extrabold leading-[1.12] tracking-tight text-[#3B0764] sm:text-4xl">
+            <h2 className="mt-2.5 font-display text-3xl font-normal leading-[1.12] tracking-tight text-[#3B0764] sm:text-4xl">
               {aboutHeading}
             </h2>
-            <p className="mt-2 font-serif text-xl italic font-semibold text-[#F59E0B] sm:text-2xl">
+            <p className="mt-2 font-display text-xl text-[#F59E0B] sm:text-2xl">
               {aboutTagline}
             </p>
             <p className="mt-4 text-base leading-relaxed text-[#716B78]">{aboutDescription}</p>
 
             <div className="mt-7 grid grid-cols-1 gap-4 border-t border-[#E9E3EF] pt-6 sm:grid-cols-2">
               <div>
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#716B78]">
+                <p className="font-display text-[11px] font-semibold uppercase tracking-wider text-[#716B78]">
                   Operating Hours
                 </p>
-                <p className="mt-1 font-display text-sm font-bold text-[#3B0764]">
+                <p className="mt-1 font-display text-sm font-normal text-[#3B0764]">
                   {companySettings.operatingHours}
                 </p>
               </div>
               <div>
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#716B78]">
+                <p className="font-display text-[11px] font-semibold uppercase tracking-wider text-[#716B78]">
                   Service Coverage
                 </p>
-                <p className="mt-1 font-display text-sm font-bold text-[#3B0764]">
+                <p className="mt-1 font-display text-sm font-normal text-[#3B0764]">
                   {companySettings.serviceCoverage}
                 </p>
               </div>
@@ -272,12 +272,12 @@ export default function HomePage({ vehicles = [] }) {
           />
         </div>
 
-        <Reveal className="relative mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <Reveal className="relative mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <div className="max-w-2xl">
-            <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#F59E0B]">
+            <span className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-[#F59E0B]">
               03 / Service Coverage
             </span>
-            <h2 className="mt-3 font-display text-3xl font-extrabold leading-tight text-white sm:text-5xl">
+            <h2 className="mt-3 font-display text-3xl font-normal leading-tight text-white sm:text-5xl">
               {coverageHeading}
             </h2>
             <p className="mt-4 text-base leading-relaxed text-purple-100/90">
@@ -317,28 +317,37 @@ export default function HomePage({ vehicles = [] }) {
       </section>
 
       {/* Section D: Why Choose Shivshambu Cab Kolhapur */}
-      <section className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <Reveal>
           <div className="max-w-2xl">
-            <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#F59E0B]">
+            <span className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-[#F59E0B]">
               04 / Why Choose Us
             </span>
-            <h2 className="mt-2 font-display text-3xl font-extrabold text-[#3B0764] sm:text-4xl">
+            <h2 className="mt-2 font-display text-3xl font-normal text-[#3B0764] sm:text-4xl">
               Built around direct reliability
             </h2>
           </div>
         </Reveal>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {whyChooseItems.map((item, idx) => {
             const Icon = item.icon;
             return (
               <Reveal key={item.title} delay={idx * 80}>
-                <div className="flex h-full flex-col rounded-2xl border border-[#E9E3EF] bg-white p-6 transition-colors hover:border-[#6D28A8]/45">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFF4D6] text-[#F59E0B]">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
+                <div className="group flex h-full flex-col border-t-2 border-[#E9E3EF] pt-6 transition-colors duration-300 hover:border-[#3B0764]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF4D6] text-[#F59E0B] transition-colors group-hover:bg-[#F4ECFA]">
+                    {item.iconSrc ? (
+                      <img
+                        src={item.iconSrc}
+                        alt=""
+                        aria-hidden="true"
+                        className="h-6 w-6 object-contain"
+                      />
+                    ) : (
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    )}
                   </div>
-                  <h3 className="mt-4 font-display text-lg font-bold text-[#3B0764]">
+                  <h3 className="mt-4 font-display text-lg font-normal text-[#3B0764]">
                     {item.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#716B78]">
@@ -352,20 +361,25 @@ export default function HomePage({ vehicles = [] }) {
       </section>
 
       {/* Section E: Booking Experience */}
-      <section className="border-t border-[#E9E3EF] bg-[#FAF7FC] py-24">
+      <section className="border-t border-[#E9E3EF] bg-[#FAF7FC] py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E9E3EF] pb-6">
               <div>
-                <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#F59E0B]">
+                <span className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-[#F59E0B]">
                   05 / Booking Process
                 </span>
-                <h2 className="mt-2 font-display text-3xl font-extrabold text-[#3B0764]">
+                <h2 className="mt-2 font-display text-3xl font-normal text-[#3B0764]">
                   How Trip Requests Work
                 </h2>
               </div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#E9E3EF] bg-white px-4 py-1.5 text-xs font-medium text-[#3B0764]">
-                <ShieldCheck className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
+                <img
+                  src={safetyShieldIcon}
+                  alt=""
+                  aria-hidden="true"
+                  className="h-4 w-4 object-contain"
+                />
                 <span>Pending until confirmed by our team</span>
               </div>
             </div>
@@ -378,12 +392,21 @@ export default function HomePage({ vehicles = [] }) {
                 <Reveal key={item.step} delay={idx * 90}>
                   <div className="border-l-2 border-[#E9E3EF] pl-6 transition-colors hover:border-[#F59E0B]">
                     <div className="flex items-center gap-3">
-                      <span className="font-mono text-sm font-bold text-[#F59E0B]">
+                      <span className="font-display text-sm font-bold text-[#F59E0B]">
                         {item.step}
                       </span>
-                      <Icon className="h-5 w-5 text-[#3B0764]" aria-hidden="true" />
+                      {item.iconSrc ? (
+                        <img
+                          src={item.iconSrc}
+                          alt=""
+                          aria-hidden="true"
+                          className="h-5 w-5 object-contain"
+                        />
+                      ) : (
+                        <Icon className="h-5 w-5 text-[#3B0764]" aria-hidden="true" />
+                      )}
                     </div>
-                    <h3 className="mt-3 font-display text-xl font-bold text-[#3B0764]">
+                    <h3 className="mt-3 font-display text-xl font-normal text-[#3B0764]">
                       {item.title}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-[#716B78]">
@@ -396,20 +419,52 @@ export default function HomePage({ vehicles = [] }) {
           </div>
 
           <Reveal delay={140} className="mt-12">
-            <HeroTripPanel idPrefix="section" />
+            <div className="flex flex-col items-start justify-between gap-6 border-t border-[#E9E3EF] pt-8 sm:flex-row sm:items-center">
+              <div>
+                <h3 className="font-display text-2xl font-normal text-[#3B0764]">
+                  Ready to plan your journey?
+                </h3>
+                <p className="mt-1 text-sm text-[#716B78]">
+                  Submit your trip request online or speak directly with our Kolhapur travel desk.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <Button to="/book" size="lg">
+                  Book Your Ride
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Button>
+                <Button href={companySettings.primaryPhoneHref} variant="outline" size="lg">
+                  <Phone className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
+                  {companySettings.primaryPhone}
+                </Button>
+                {whatsappHref && (
+                  <Button
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    variant="outline"
+                    size="lg"
+                    aria-label="Chat on WhatsApp"
+                  >
+                    <MessageCircle className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+                    WhatsApp
+                  </Button>
+                )}
+              </div>
+            </div>
           </Reveal>
         </div>
       </section>
 
       {/* Section F: Direct Owner Contact Section */}
-      <section className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <Reveal>
           <div className="grid gap-10 rounded-3xl border border-[#E9E3EF] bg-[#24033F] p-8 text-white sm:p-12 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6">
-              <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#F59E0B]">
+              <span className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-[#F59E0B]">
                 06 / Direct Contact
               </span>
-              <h2 className="mt-3 font-display text-3xl font-extrabold text-white sm:text-4xl">
+              <h2 className="mt-3 font-display text-3xl font-normal text-white sm:text-4xl">
                 Speak directly with our travel desk
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-purple-100/90 sm:text-base">
@@ -433,10 +488,10 @@ export default function HomePage({ vehicles = [] }) {
 
             <div className="grid gap-4 sm:grid-cols-2 lg:col-span-6">
               <div className="rounded-2xl border border-white/15 bg-white/10 p-5">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[#F59E0B]">
+                <p className="font-display text-[11px] uppercase tracking-wider text-[#F59E0B]">
                   Owner
                 </p>
-                <h3 className="mt-1 font-display text-lg font-bold text-white">
+                <h3 className="mt-1 font-display text-lg font-normal text-white">
                   {companySettings.primaryOwner}
                 </h3>
                 <div className="mt-3 space-y-2 text-sm">
@@ -458,10 +513,10 @@ export default function HomePage({ vehicles = [] }) {
               </div>
 
               <div className="rounded-2xl border border-white/15 bg-white/10 p-5">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[#F59E0B]">
+                <p className="font-display text-[11px] uppercase tracking-wider text-[#F59E0B]">
                   Owner
                 </p>
-                <h3 className="mt-1 font-display text-lg font-bold text-white">
+                <h3 className="mt-1 font-display text-lg font-normal text-white">
                   {companySettings.secondaryOwner}
                 </h3>
                 <div className="mt-3 space-y-2 text-sm">

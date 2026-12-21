@@ -80,11 +80,11 @@ export default function AdminLoginPage() {
             <p className="mt-2 text-sm leading-relaxed text-[#716B78]">
               Admin authentication is unavailable because Firebase environment variables are not
               configured in{' '}
-              <code className="rounded bg-[#FAF7FC] px-1.5 py-0.5 font-mono text-xs text-[#3B0764]">
+              <code className="rounded bg-[#FAF7FC] px-1.5 py-0.5 font-display text-xs text-[#3B0764]">
                 .env
               </code>
               . See{' '}
-              <code className="rounded bg-[#FAF7FC] px-1.5 py-0.5 font-mono text-xs text-[#3B0764]">
+              <code className="rounded bg-[#FAF7FC] px-1.5 py-0.5 font-display text-xs text-[#3B0764]">
                 FIREBASE_SETUP.md
               </code>{' '}
               to connect your Spark-plan Firebase project.
@@ -121,7 +121,7 @@ export default function AdminLoginPage() {
               <div>
                 <label
                   htmlFor="admin-email"
-                  className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#3B0764]"
+                  className="block font-display text-[11px] font-semibold uppercase tracking-wider text-[#3B0764]"
                 >
                   Email Address
                 </label>
@@ -143,7 +143,7 @@ export default function AdminLoginPage() {
               <div>
                 <label
                   htmlFor="admin-password"
-                  className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#3B0764]"
+                  className="block font-display text-[11px] font-semibold uppercase tracking-wider text-[#3B0764]"
                 >
                   Password
                 </label>

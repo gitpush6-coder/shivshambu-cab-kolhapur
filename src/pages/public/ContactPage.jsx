@@ -63,6 +63,17 @@ export default function ContactPage() {
     return nextErrors;
   };
 
+  const FIELD_ORDER = ['name', 'mobileNumber', 'email', 'subject', 'message'];
+
+  const focusFirstInvalidField = (nextErrors) => {
+    const firstKey = FIELD_ORDER.find((key) => Boolean(nextErrors[key]));
+    if (!firstKey) return;
+    const el = document.getElementById(firstKey);
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.focus({ preventScroll: true });
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (inFlightRef.current || submitting) return;
@@ -70,6 +81,7 @@ export default function ContactPage() {
     const nextErrors = validate();
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
+      focusFirstInvalidField(nextErrors);
       return;
     }
 
@@ -101,11 +113,11 @@ export default function ContactPage() {
       {/* Header */}
       <section className="border-b border-[#E9E3EF] bg-[#FAF7FC] py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#F59E0B]">
+          <span className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-[#F59E0B]">
             Contact
           </span>
-          <h1 className="mt-2 font-display text-3xl font-extrabold text-[#3B0764] sm:text-5xl">
-            Get in <span className="font-serif italic font-semibold text-[#F59E0B]">Touch</span>
+          <h1 className="mt-2 font-display text-3xl font-normal text-[#3B0764] sm:text-5xl">
+            Get in <span className="font-display text-[#F59E0B]">Touch</span>
           </h1>
           <p className="mt-3 max-w-2xl text-base text-[#716B78]">
             Reach {companySettings.name} directly by phone or email, or send us a general enquiry.
@@ -115,9 +127,9 @@ export default function ContactPage() {
 
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-12">
-          {/* Visual & Verified Contact Cards */}
-          <div className="space-y-4 lg:col-span-5">
-            <div className="overflow-hidden rounded-3xl border border-[#E9E3EF] shadow-xs">
+          {/* Visual & Unified Travel Desk Directory */}
+          <div className="space-y-6 lg:col-span-5">
+            <div className="overflow-hidden rounded-2xl border border-[#E9E3EF]">
               <SmartImage
                 src="/assets/images/sunset-highway.jpg"
                 alt="Highway road at sunset"
@@ -125,83 +137,106 @@ export default function ContactPage() {
               />
             </div>
 
-            <div className="rounded-2xl border border-[#E9E3EF] bg-[#FAF7FC]/70 p-6">
-              <div className="flex items-start gap-3.5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF4D6] text-[#F59E0B]">
-                  <Phone className="h-5 w-5" />
-                </div>
-                <div>
-                  <h2 className="font-display text-base font-bold text-[#3B0764]">Phone Numbers</h2>
-                  <div className="mt-2 space-y-1 text-sm font-semibold text-[#211A2B]">
-                    <p>
-                      <a href={companySettings.primaryPhoneHref} className="hover:text-[#F59E0B]">
-                        {companySettings.primaryPhone} &mdash; {companySettings.primaryOwner}
-                      </a>
-                    </p>
-                    <p>
-                      <a href={companySettings.secondaryPhoneHref} className="hover:text-[#F59E0B]">
-                        {companySettings.secondaryPhone} &mdash; {companySettings.secondaryOwner}
-                      </a>
-                    </p>
+            <div className="divide-y divide-[#E9E3EF] rounded-2xl border border-[#E9E3EF] bg-[#FAF7FC]">
+              {/* Phone Numbers */}
+              <div className="p-6">
+                <div className="flex items-start gap-3.5">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF4D6] text-[#F59E0B]">
+                    <Phone className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  {whatsappHref && (
-                    <div className="mt-3">
-                      <Button
-                        href={whatsappHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        variant="outline"
-                        size="sm"
-                        aria-label="Chat on WhatsApp"
-                      >
-                        <MessageCircle className="h-4 w-4 text-emerald-600" aria-hidden="true" />
-                        Chat on WhatsApp
-                      </Button>
+                  <div className="min-w-0 flex-1">
+                    <h2 className="font-display text-base font-normal text-[#3B0764]">
+                      Phone Numbers
+                    </h2>
+                    <div className="mt-2 space-y-1.5 text-sm text-[#211A2B]">
+                      <p>
+                        <a
+                          href={companySettings.primaryPhoneHref}
+                          className="hover:text-[#F59E0B] transition-colors"
+                        >
+                          {companySettings.primaryPhone} &mdash; {companySettings.primaryOwner}
+                        </a>
+                      </p>
+                      <p>
+                        <a
+                          href={companySettings.secondaryPhoneHref}
+                          className="hover:text-[#F59E0B] transition-colors"
+                        >
+                          {companySettings.secondaryPhone} &mdash; {companySettings.secondaryOwner}
+                        </a>
+                      </p>
                     </div>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            <div className="rounded-2xl border border-[#E9E3EF] bg-[#FAF7FC]/70 p-6">
-              <div className="flex items-start gap-3.5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF4D6] text-[#F59E0B]">
-                  <Mail className="h-5 w-5" />
-                </div>
-                <div className="min-w-0">
-                  <h2 className="font-display text-base font-bold text-[#3B0764]">Email Addresses</h2>
-                  <div className="mt-2 space-y-1 text-sm font-semibold text-[#211A2B] break-all">
-                    <p>
-                      <a href={companySettings.emailHref} className="hover:text-[#F59E0B]">
-                        {companySettings.email}
-                      </a>
-                    </p>
-                    <p>
-                      <a href={companySettings.secondaryEmailHref} className="hover:text-[#F59E0B]">
-                        {companySettings.secondaryEmail}
-                      </a>
-                    </p>
+                    {whatsappHref && (
+                      <div className="mt-3.5">
+                        <Button
+                          href={whatsappHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          variant="outline"
+                          size="sm"
+                          aria-label="Chat on WhatsApp"
+                        >
+                          <MessageCircle className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+                          Chat on WhatsApp
+                        </Button>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
-            </div>
 
-            <div className="rounded-2xl border border-[#E9E3EF] bg-[#FAF7FC]/70 p-6">
-              <div className="flex items-start gap-3.5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF4D6] text-[#F59E0B]">
-                  <MapPin className="h-5 w-5" />
+              {/* Email Addresses */}
+              <div className="p-6">
+                <div className="flex items-start gap-3.5">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF4D6] text-[#F59E0B]">
+                    <Mail className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <h2 className="font-display text-base font-normal text-[#3B0764]">
+                      Email Addresses
+                    </h2>
+                    <div className="mt-2 space-y-1.5 text-sm text-[#211A2B] break-all">
+                      <p>
+                        <a
+                          href={companySettings.emailHref}
+                          className="hover:text-[#F59E0B] transition-colors"
+                        >
+                          {companySettings.email}
+                        </a>
+                      </p>
+                      <p>
+                        <a
+                          href={companySettings.secondaryEmailHref}
+                          className="hover:text-[#F59E0B] transition-colors"
+                        >
+                          {companySettings.secondaryEmail}
+                        </a>
+                      </p>
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  <h2 className="font-display text-base font-bold text-[#3B0764]">Location &amp; Coverage</h2>
-                  <p className="mt-2 text-sm text-[#716B78]">{companySettings.location}</p>
-                  <p className="mt-1 text-xs font-medium text-[#3B0764]">
-                    {companySettings.serviceCoverage} &middot; {companySettings.operatingHours}
-                  </p>
-                  {companySettings.tagline && (
-                    <p className="mt-1 text-xs italic text-[#716B78]">
-                      &ldquo;{companySettings.tagline}&rdquo;
+              </div>
+
+              {/* Location & Coverage */}
+              <div className="p-6">
+                <div className="flex items-start gap-3.5">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF4D6] text-[#F59E0B]">
+                    <MapPin className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <h2 className="font-display text-base font-normal text-[#3B0764]">
+                      Location &amp; Coverage
+                    </h2>
+                    <p className="mt-2 text-sm text-[#716B78]">{companySettings.location}</p>
+                    <p className="mt-1 text-xs text-[#3B0764]">
+                      {companySettings.serviceCoverage} &middot; {companySettings.operatingHours}
                     </p>
-                  )}
+                    {companySettings.tagline && (
+                      <p className="mt-1.5 text-xs text-[#716B78]">
+                        &ldquo;{companySettings.tagline}&rdquo;
+                      </p>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
@@ -214,7 +249,7 @@ export default function ContactPage() {
                 <div className="flex items-start gap-3">
                   <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-[#3B0764]" />
                   <div>
-                    <h2 className="font-display text-xl font-bold text-[#3B0764]">
+                    <h2 className="font-display text-xl font-normal text-[#3B0764]">
                       Enquiry Received
                     </h2>
                     <p className="mt-1.5 text-sm leading-relaxed text-[#716B78]">
@@ -240,7 +275,7 @@ export default function ContactPage() {
                 noValidate
                 className="rounded-3xl border border-[#E9E3EF] bg-white p-6 shadow-xs sm:p-8"
               >
-                <h2 className="font-display text-xl font-bold text-[#3B0764]">Send an Enquiry</h2>
+                <h2 className="font-display text-xl font-normal text-[#3B0764]">Send an Enquiry</h2>
                 <p className="mt-1 text-sm text-[#716B78]">
                   Have a general question? Fill out the form below.
                 </p>
