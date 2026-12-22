@@ -102,7 +102,7 @@ export default function ContactPage() {
   };
 
   const inputClass = (field) =>
-    `mt-1.5 w-full rounded-xl border bg-[#FAF7FC]/50 px-3.5 py-2.5 text-sm text-[#171717] placeholder:text-[#525252] focus:bg-white focus:outline-none focus:ring-2 transition-colors ${
+    `mt-1.5 w-full rounded-xl border bg-[#FAF7FC]/50 px-3.5 py-2.5 text-base text-[#171717] placeholder:text-[#525252] focus:bg-white focus:outline-none focus:ring-2 transition-colors ${
       errors[field]
         ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-200'
         : 'border-[#E9E3EF] focus:border-[#3B0764] focus:ring-[#3B0764]/15'
@@ -177,7 +177,7 @@ export default function ContactPage() {
 
                 <div className="mb-6 mt-6 grid gap-5 sm:grid-cols-2 lg:flex-1 lg:grid-rows-[auto_auto_1fr]">
                   <div>
-                    <label htmlFor="name" className="block text-sm font-normal text-[#171717]">
+                    <label htmlFor="name" className="form-label-bold block text-[13.5px] text-[#171717]">
                       Your Name <span className="text-[#F59E0B]">*</span>
                     </label>
                     <input
@@ -200,7 +200,7 @@ export default function ContactPage() {
                   <div>
                     <label
                       htmlFor="mobileNumber"
-                      className="block text-sm font-normal text-[#171717]"
+                      className="form-label-bold block text-[13.5px] text-[#171717]"
                     >
                       Mobile Number <span className="text-[#F59E0B]">*</span>
                     </label>
@@ -222,7 +222,7 @@ export default function ContactPage() {
                   </div>
 
                   <div>
-                    <label htmlFor="email" className="block text-sm font-normal text-[#171717]">
+                    <label htmlFor="email" className="form-label-bold block text-[13.5px] text-[#171717]">
                       Email (Optional)
                     </label>
                     <input
@@ -243,7 +243,7 @@ export default function ContactPage() {
                   </div>
 
                   <div>
-                    <label htmlFor="subject" className="block text-sm font-normal text-[#171717]">
+                    <label htmlFor="subject" className="form-label-bold block text-[13.5px] text-[#171717]">
                       Subject <span className="text-[#F59E0B]">*</span>
                     </label>
                     <input
@@ -264,7 +264,7 @@ export default function ContactPage() {
                   </div>
 
                   <div className="sm:col-span-2 lg:flex lg:flex-col">
-                    <label htmlFor="message" className="block text-sm font-normal text-[#171717]">
+                    <label htmlFor="message" className="form-label-bold block text-[13.5px] text-[#171717]">
                       Message <span className="text-[#F59E0B]">*</span>
                     </label>
                     <textarea

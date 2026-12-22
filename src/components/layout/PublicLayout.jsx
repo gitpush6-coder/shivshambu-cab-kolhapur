@@ -56,7 +56,7 @@ export default function PublicLayout() {
   const hasWhatsApp = Boolean(whatsappHref);
 
   const linkClass = ({ isActive }) =>
-    `relative py-1.5 text-base font-normal tracking-[0.015em] transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:transition-transform after:duration-200 ${
+    `relative py-1.5 text-[17px] font-normal tracking-[0.015em] transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:transition-transform after:duration-200 ${
       isActive
         ? 'text-[#3B0764] after:scale-x-100 after:bg-[#F59E0B]'
         : 'text-[#000000] hover:text-[#3B0764] after:scale-x-0 after:bg-[#F59E0B] hover:after:scale-x-100'
@@ -73,7 +73,7 @@ export default function PublicLayout() {
             className="shrink-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B0764]"
           >
             <BrandLogo
-              size="sm"
+              size="header"
               logoUrl={companySettings.logoUrl}
               businessName={companySettings.name}
             />
@@ -92,7 +92,7 @@ export default function PublicLayout() {
           <div className="hidden items-center gap-2.5 md:flex">
             <a
               href={companySettings.primaryPhoneHref}
-              className="inline-flex items-center gap-2 rounded-xl border border-transparent px-3 py-2 text-[15px] font-normal text-[#3B0764] hover:border-[#E9E3EF] hover:bg-[#FAF7FC] transition-all"
+              className="inline-flex items-center gap-2 rounded-xl border border-transparent px-3 py-2 text-base font-normal text-[#3B0764] hover:border-[#E9E3EF] hover:bg-[#FAF7FC] transition-all"
             >
               <Phone className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
               <span>{companySettings.primaryPhone}</span>
@@ -103,13 +103,13 @@ export default function PublicLayout() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Chat on WhatsApp"
-                className="inline-flex items-center gap-2 rounded-xl border border-[#E9E3EF] bg-white px-3 py-2 text-[15px] font-normal text-[#3B0764] hover:border-emerald-300 hover:bg-emerald-50/60 transition-all"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#E9E3EF] bg-white px-3 py-2 text-base font-normal text-[#3B0764] hover:border-emerald-300 hover:bg-emerald-50/60 transition-all"
               >
                 <MessageCircle className="h-4 w-4 text-emerald-600" aria-hidden="true" />
                 <span>WhatsApp</span>
               </a>
             )}
-            <Button to="/book" size="sm" className="px-5 py-2.5">
+            <Button to="/book" size="md" className="px-5 py-2.5">
               Book a Cab
             </Button>
           </div>

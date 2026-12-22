@@ -188,7 +188,7 @@ export default function BookingPage() {
   };
 
   const inputClass = (field) =>
-    `mt-1.5 w-full rounded-xl border bg-[#FAF7FC]/50 px-3.5 py-2.5 text-sm text-[#171717] placeholder:text-[#525252] focus:bg-white focus:outline-none focus:ring-2 transition-colors ${
+    `mt-1.5 w-full rounded-xl border bg-[#FAF7FC]/50 px-3.5 py-2.5 text-base text-[#171717] placeholder:text-[#525252] focus:bg-white focus:outline-none focus:ring-2 transition-colors ${
       errors[field]
         ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-200'
         : 'border-[#E9E3EF] focus:border-[#3B0764] focus:ring-[#3B0764]/15'
@@ -276,7 +276,7 @@ export default function BookingPage() {
                     <div>
                       <label
                         htmlFor="customerName"
-                        className="block text-sm font-normal text-[#171717]"
+                        className="form-label-bold block text-[13.5px] text-[#171717]"
                       >
                         Customer Name <span className="text-[#F59E0B]">*</span>
                       </label>
@@ -300,7 +300,7 @@ export default function BookingPage() {
                     <div>
                       <label
                         htmlFor="mobileNumber"
-                        className="block text-sm font-normal text-[#171717]"
+                        className="form-label-bold block text-[13.5px] text-[#171717]"
                       >
                         Mobile Number <span className="text-[#F59E0B]">*</span>
                       </label>
@@ -337,7 +337,7 @@ export default function BookingPage() {
                     <div>
                       <label
                         htmlFor="pickupLocation"
-                        className="block text-sm font-normal text-[#171717]"
+                        className="form-label-bold block text-[13.5px] text-[#171717]"
                       >
                         Pickup Location <span className="text-[#F59E0B]">*</span>
                       </label>
@@ -361,7 +361,7 @@ export default function BookingPage() {
                     <div>
                       <label
                         htmlFor="destination"
-                        className="block text-sm font-normal text-[#171717]"
+                        className="form-label-bold block text-[13.5px] text-[#171717]"
                       >
                         Destination <span className="text-[#F59E0B]">*</span>
                       </label>
@@ -385,7 +385,7 @@ export default function BookingPage() {
                     <div>
                       <label
                         htmlFor="travelDate"
-                        className="block text-sm font-normal text-[#171717]"
+                        className="form-label-bold block text-[13.5px] text-[#171717]"
                       >
                         Travel Date <span className="text-[#F59E0B]">*</span>
                       </label>
@@ -409,7 +409,7 @@ export default function BookingPage() {
                     <div>
                       <label
                         htmlFor="travelTime"
-                        className="block text-sm font-normal text-[#171717]"
+                        className="form-label-bold block text-[13.5px] text-[#171717]"
                       >
                         Travel Time <span className="text-[#F59E0B]">*</span>
                       </label>
@@ -445,7 +445,7 @@ export default function BookingPage() {
                     <div>
                       <label
                         htmlFor="tripType"
-                        className="block text-sm font-normal text-[#171717]"
+                        className="form-label-bold block text-[13.5px] text-[#171717]"
                       >
                         Trip Type <span className="text-[#F59E0B]">*</span>
                       </label>
@@ -473,7 +473,7 @@ export default function BookingPage() {
                     <div>
                       <label
                         htmlFor="passengers"
-                        className="block text-sm font-normal text-[#171717]"
+                        className="form-label-bold block text-[13.5px] text-[#171717]"
                       >
                         Number of Passengers <span className="text-[#F59E0B]">*</span>
                       </label>
@@ -498,7 +498,7 @@ export default function BookingPage() {
                     <div className="sm:col-span-2">
                       <label
                         htmlFor="additionalRequirements"
-                        className="block text-sm font-normal text-[#171717]"
+                        className="form-label-bold block text-[13.5px] text-[#171717]"
                       >
                         Additional Requirements (Optional)
                       </label>

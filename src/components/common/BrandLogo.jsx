@@ -25,7 +25,13 @@ export default function BrandLogo({
   const src = !useFallback && logoUrl ? logoUrl : !useFallback ? defaultSrc : fallbackSrc;
 
   const heightClass =
-    size === 'sm' ? 'h-9 sm:h-10' : size === 'lg' ? 'h-12 sm:h-14' : 'h-10 sm:h-11';
+    size === 'header'
+      ? 'h-11 sm:h-[50px]'
+      : size === 'sm'
+        ? 'h-9 sm:h-10'
+        : size === 'lg'
+          ? 'h-12 sm:h-14'
+          : 'h-10 sm:h-11';
 
   const imgElement = (
     <img

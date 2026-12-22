@@ -169,7 +169,7 @@ export default function HomePage({ vehicles = [] }) {
                     <div className="flex items-center justify-between gap-2 text-sm tracking-[0.02em]">
                       <span className="text-[#F59E0B]">{indexLabel}</span>
                       {vehicle.category && (
-                        <span className="rounded-full bg-[#FFF4D6] px-3 py-0.5 text-sm text-[#000000]">
+                        <span className="rounded-full bg-[#FFF4D6] px-3 py-0.5 text-[15px] text-[#000000]">
                           {vehicle.category}
                         </span>
                       )}
@@ -214,7 +214,7 @@ export default function HomePage({ vehicles = [] }) {
 
             <div className="mt-7 grid grid-cols-1 gap-4 border-t border-[#E9E3EF] pt-6 sm:grid-cols-2">
               <div>
-                <p className="font-display text-xs font-normal uppercase tracking-[0.08em] text-[#000000]">
+                <p className="font-display text-sm font-normal uppercase tracking-[0.06em] text-[#000000]">
                   Operating Hours
                 </p>
                 <p className="mt-1 font-display text-base font-normal text-[#3B0764]">
@@ -222,7 +222,7 @@ export default function HomePage({ vehicles = [] }) {
                 </p>
               </div>
               <div>
-                <p className="font-display text-xs font-normal uppercase tracking-[0.08em] text-[#000000]">
+                <p className="font-display text-sm font-normal uppercase tracking-[0.06em] text-[#000000]">
                   Service Coverage
                 </p>
                 <p className="mt-1 font-display text-base font-normal text-[#3B0764]">

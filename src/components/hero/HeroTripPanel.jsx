@@ -75,21 +75,21 @@ export default function HeroTripPanel({ className = '', idPrefix = 'hero' }) {
               className="h-4 w-4 object-contain sm:h-5 sm:w-5"
             />
           </div>
-          <span className="text-base font-normal text-[#3B0764]">
+          <span className="text-base font-semibold text-[#3B0764] sm:text-lg">
             Plan Your Trip Request
           </span>
         </div>
-        <span className="inline-flex items-center gap-1.5 font-display text-xs font-normal uppercase tracking-[0.06em] text-[#000000]">
-          <Clock className="h-3.5 w-3.5 text-[#F59E0B]" aria-hidden="true" />
+        <span className="inline-flex items-center gap-1.5 font-display text-sm font-normal tracking-[0.02em] text-[#000000]">
+          <Clock className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
           Confirmed by Travel Desk
         </span>
       </div>
 
-      <form onSubmit={handleSubmit} className="grid gap-2.5 sm:grid-cols-2 sm:gap-3 lg:grid-cols-5 lg:items-end">
+      <form onSubmit={handleSubmit} className="grid gap-3 sm:grid-cols-2 sm:gap-3.5 lg:grid-cols-5 lg:items-end">
         <div>
           <label
             htmlFor={`${idPrefix}-pickup`}
-            className="block font-display text-xs font-normal uppercase tracking-[0.06em] text-[#3B0764]"
+            className="block font-display text-[15px] font-semibold tracking-[0.02em] text-[#3B0764]"
           >
             Pickup Location
           </label>
@@ -99,14 +99,14 @@ export default function HeroTripPanel({ className = '', idPrefix = 'hero' }) {
             value={quickTrip.pickup}
             onChange={(e) => setQuickTrip((p) => ({ ...p, pickup: e.target.value }))}
             placeholder="e.g. Kolhapur"
-            className="mt-1 w-full rounded-xl border border-[#E9E3EF] bg-[#FAF7FC] px-3 py-2 text-sm text-[#171717] placeholder:text-[#525252] focus:border-[#3B0764] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3B0764]/15 sm:px-3.5 sm:py-2.5"
+            className="mt-1.5 w-full rounded-xl border border-[#E9E3EF] bg-[#FAF7FC] px-3.5 py-2.5 text-base text-[#000000] placeholder:text-[#525252] focus:border-[#3B0764] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3B0764]/15"
           />
         </div>
 
         <div>
           <label
             htmlFor={`${idPrefix}-destination`}
-            className="block font-display text-xs font-normal uppercase tracking-[0.06em] text-[#3B0764]"
+            className="block font-display text-[15px] font-semibold tracking-[0.02em] text-[#3B0764]"
           >
             Destination
           </label>
@@ -116,14 +116,14 @@ export default function HeroTripPanel({ className = '', idPrefix = 'hero' }) {
             value={quickTrip.destination}
             onChange={(e) => setQuickTrip((p) => ({ ...p, destination: e.target.value }))}
             placeholder="Where are you travelling?"
-            className="mt-1 w-full rounded-xl border border-[#E9E3EF] bg-[#FAF7FC] px-3 py-2 text-sm text-[#171717] placeholder:text-[#525252] focus:border-[#3B0764] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3B0764]/15 sm:px-3.5 sm:py-2.5"
+            className="mt-1.5 w-full rounded-xl border border-[#E9E3EF] bg-[#FAF7FC] px-3.5 py-2.5 text-base text-[#000000] placeholder:text-[#525252] focus:border-[#3B0764] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3B0764]/15"
           />
         </div>
 
         <div>
           <label
             htmlFor={`${idPrefix}-date`}
-            className="block font-display text-xs font-normal uppercase tracking-[0.06em] text-[#3B0764]"
+            className="block font-display text-[15px] font-semibold tracking-[0.02em] text-[#3B0764]"
           >
             Travel Date
           </label>
@@ -133,14 +133,14 @@ export default function HeroTripPanel({ className = '', idPrefix = 'hero' }) {
             min={todayIndia}
             value={quickTrip.date}
             onChange={(e) => setQuickTrip((p) => ({ ...p, date: e.target.value }))}
-            className="mt-1 w-full rounded-xl border border-[#E9E3EF] bg-[#FAF7FC] px-3 py-2 text-sm text-[#171717] focus:border-[#3B0764] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3B0764]/15 sm:px-3.5 sm:py-2.5"
+            className="mt-1.5 w-full rounded-xl border border-[#E9E3EF] bg-[#FAF7FC] px-3.5 py-2.5 text-base text-[#000000] focus:border-[#3B0764] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3B0764]/15"
           />
         </div>
 
         <div>
           <label
             htmlFor={`${idPrefix}-trip-type`}
-            className="block font-display text-xs font-normal uppercase tracking-[0.06em] text-[#3B0764]"
+            className="block font-display text-[15px] font-semibold tracking-[0.02em] text-[#3B0764]"
           >
             Trip Type
           </label>
@@ -148,7 +148,7 @@ export default function HeroTripPanel({ className = '', idPrefix = 'hero' }) {
             id={`${idPrefix}-trip-type`}
             value={selectedTripType}
             onChange={(e) => setQuickTrip((p) => ({ ...p, tripType: e.target.value }))}
-            className="mt-1 w-full rounded-xl border border-[#E9E3EF] bg-[#FAF7FC] px-3 py-2 text-sm text-[#171717] focus:border-[#3B0764] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3B0764]/15 sm:px-3.5 sm:py-2.5"
+            className="mt-1.5 w-full rounded-xl border border-[#E9E3EF] bg-[#FAF7FC] px-3.5 py-2.5 text-base text-[#000000] focus:border-[#3B0764] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3B0764]/15"
           >
             {tripTypeOptions.map((option) => (
               <option key={option} value={option}>
@@ -158,7 +158,7 @@ export default function HeroTripPanel({ className = '', idPrefix = 'hero' }) {
           </select>
         </div>
 
-        <Button type="submit" size="md" className="w-full py-2.5 sm:col-span-2 lg:col-span-1">
+        <Button type="submit" size="md" className="w-full py-2.5 text-[17px] sm:col-span-2 lg:col-span-1">
           Book a Cab
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Button>

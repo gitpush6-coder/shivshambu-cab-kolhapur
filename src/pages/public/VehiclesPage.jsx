@@ -126,7 +126,7 @@ export default function VehiclesPage({ vehicles = [] }) {
                         type="button"
                         onClick={() => setSelectedCategory(category)}
                         aria-pressed={isSelected}
-                        className={`cursor-pointer min-h-[38px] rounded-full border px-4 py-1.5 font-display text-sm tracking-[0.02em] transition-colors ${
+                        className={`cursor-pointer min-h-[40px] rounded-full border px-4 py-1.5 font-display text-[15px] tracking-[0.02em] transition-colors ${
                           isSelected
                             ? 'border-[#3B0764] bg-[#3B0764] text-white'
                             : 'border-[#E9E3EF] bg-white text-[#000000] hover:border-[#6D28A8]/50 hover:bg-[#FAF7FC]'
@@ -165,7 +165,7 @@ export default function VehiclesPage({ vehicles = [] }) {
                             {vehicle.name}
                           </h2>
                           {vehicle.category && (
-                            <span className="shrink-0 rounded-full bg-[#FFF4D6] px-3 py-0.5 text-sm tracking-[0.02em] text-[#000000]">
+                            <span className="shrink-0 rounded-full bg-[#FFF4D6] px-3 py-0.5 text-[15px] tracking-[0.02em] text-[#000000]">
                               {vehicle.category}
                             </span>
                           )}
