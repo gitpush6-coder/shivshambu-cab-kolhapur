@@ -63,7 +63,7 @@ export default function HeroTripPanel({ className = '', idPrefix = 'hero' }) {
 
   return (
     <div
-      className={`rounded-2xl border border-[#E9E3EF] bg-white/95 p-3.5 text-[#211A2B] shadow-[0_24px_60px_rgba(36,3,63,0.32)] sm:p-5 lg:p-6 ${className}`}
+      className={`rounded-2xl border border-[#E9E3EF] bg-white/95 p-3.5 text-[#171717] shadow-[0_24px_60px_rgba(36,3,63,0.32)] sm:p-5 lg:p-6 ${className}`}
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#E9E3EF] pb-2.5 sm:mb-3.5 sm:pb-3">
         <div className="flex items-center gap-2.5">
@@ -79,7 +79,7 @@ export default function HeroTripPanel({ className = '', idPrefix = 'hero' }) {
             Plan Your Trip Request
           </span>
         </div>
-        <span className="inline-flex items-center gap-1.5 font-display text-xs font-normal uppercase tracking-[0.06em] text-[#4D4557]">
+        <span className="inline-flex items-center gap-1.5 font-display text-xs font-normal uppercase tracking-[0.06em] text-[#000000]">
           <Clock className="h-3.5 w-3.5 text-[#F59E0B]" aria-hidden="true" />
           Confirmed by Travel Desk
         </span>
@@ -99,7 +99,7 @@ export default function HeroTripPanel({ className = '', idPrefix = 'hero' }) {
             value={quickTrip.pickup}
             onChange={(e) => setQuickTrip((p) => ({ ...p, pickup: e.target.value }))}
             placeholder="e.g. Kolhapur"
-            className="mt-1 w-full rounded-xl border border-[#E9E3EF] bg-[#FAF7FC] px-3 py-2 text-sm text-[#211A2B] placeholder:text-[#4D4557]/70 focus:border-[#3B0764] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3B0764]/15 sm:px-3.5 sm:py-2.5"
+            className="mt-1 w-full rounded-xl border border-[#E9E3EF] bg-[#FAF7FC] px-3 py-2 text-sm text-[#171717] placeholder:text-[#525252] focus:border-[#3B0764] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3B0764]/15 sm:px-3.5 sm:py-2.5"
           />
         </div>
 
@@ -116,7 +116,7 @@ export default function HeroTripPanel({ className = '', idPrefix = 'hero' }) {
             value={quickTrip.destination}
             onChange={(e) => setQuickTrip((p) => ({ ...p, destination: e.target.value }))}
             placeholder="Where are you travelling?"
-            className="mt-1 w-full rounded-xl border border-[#E9E3EF] bg-[#FAF7FC] px-3 py-2 text-sm text-[#211A2B] placeholder:text-[#4D4557]/70 focus:border-[#3B0764] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3B0764]/15 sm:px-3.5 sm:py-2.5"
+            className="mt-1 w-full rounded-xl border border-[#E9E3EF] bg-[#FAF7FC] px-3 py-2 text-sm text-[#171717] placeholder:text-[#525252] focus:border-[#3B0764] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3B0764]/15 sm:px-3.5 sm:py-2.5"
           />
         </div>
 
@@ -133,7 +133,7 @@ export default function HeroTripPanel({ className = '', idPrefix = 'hero' }) {
             min={todayIndia}
             value={quickTrip.date}
             onChange={(e) => setQuickTrip((p) => ({ ...p, date: e.target.value }))}
-            className="mt-1 w-full rounded-xl border border-[#E9E3EF] bg-[#FAF7FC] px-3 py-2 text-sm text-[#211A2B] focus:border-[#3B0764] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3B0764]/15 sm:px-3.5 sm:py-2.5"
+            className="mt-1 w-full rounded-xl border border-[#E9E3EF] bg-[#FAF7FC] px-3 py-2 text-sm text-[#171717] focus:border-[#3B0764] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3B0764]/15 sm:px-3.5 sm:py-2.5"
           />
         </div>
 
@@ -148,7 +148,7 @@ export default function HeroTripPanel({ className = '', idPrefix = 'hero' }) {
             id={`${idPrefix}-trip-type`}
             value={selectedTripType}
             onChange={(e) => setQuickTrip((p) => ({ ...p, tripType: e.target.value }))}
-            className="mt-1 w-full rounded-xl border border-[#E9E3EF] bg-[#FAF7FC] px-3 py-2 text-sm text-[#211A2B] focus:border-[#3B0764] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3B0764]/15 sm:px-3.5 sm:py-2.5"
+            className="mt-1 w-full rounded-xl border border-[#E9E3EF] bg-[#FAF7FC] px-3 py-2 text-sm text-[#171717] focus:border-[#3B0764] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3B0764]/15 sm:px-3.5 sm:py-2.5"
           >
             {tripTypeOptions.map((option) => (
               <option key={option} value={option}>

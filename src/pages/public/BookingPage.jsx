@@ -188,7 +188,7 @@ export default function BookingPage() {
   };
 
   const inputClass = (field) =>
-    `mt-1.5 w-full rounded-xl border bg-[#FAF7FC]/50 px-3.5 py-2.5 text-sm text-[#211A2B] placeholder:text-[#4D4557]/70 focus:bg-white focus:outline-none focus:ring-2 transition-colors ${
+    `mt-1.5 w-full rounded-xl border bg-[#FAF7FC]/50 px-3.5 py-2.5 text-sm text-[#171717] placeholder:text-[#525252] focus:bg-white focus:outline-none focus:ring-2 transition-colors ${
       errors[field]
         ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-200'
         : 'border-[#E9E3EF] focus:border-[#3B0764] focus:ring-[#3B0764]/15'
@@ -205,7 +205,7 @@ export default function BookingPage() {
           <h1 className="mt-2 font-display text-3xl font-normal text-[#3B0764] sm:text-5xl">
             Book a <span className="font-display text-[#F59E0B]">Cab</span>
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-[#4D4557] sm:text-base">
+          <p className="mt-2 max-w-2xl text-sm text-[#292929] sm:text-base">
             Complete the trip details below. Our Kolhapur travel desk reviews every request before
             confirmation.
           </p>
@@ -229,9 +229,9 @@ export default function BookingPage() {
                     <h2 className="mt-3 font-display text-2xl font-normal text-[#3B0764]">
                       Booking Request Received
                     </h2>
-                    <p className="mt-2 text-sm leading-relaxed text-[#4D4557]">
+                    <p className="mt-2 text-sm leading-relaxed text-[#292929]">
                       Your trip request has been submitted to our travel desk. Your booking is{' '}
-                      <strong className="text-[#211A2B]">not confirmed</strong> until our team
+                      <strong className="text-[#171717]">not confirmed</strong> until our team
                       contacts you directly. For immediate coordination, please call us.
                     </p>
                   </div>
@@ -276,7 +276,7 @@ export default function BookingPage() {
                     <div>
                       <label
                         htmlFor="customerName"
-                        className="block text-sm font-normal text-[#211A2B]"
+                        className="block text-sm font-normal text-[#171717]"
                       >
                         Customer Name <span className="text-[#F59E0B]">*</span>
                       </label>
@@ -300,7 +300,7 @@ export default function BookingPage() {
                     <div>
                       <label
                         htmlFor="mobileNumber"
-                        className="block text-sm font-normal text-[#211A2B]"
+                        className="block text-sm font-normal text-[#171717]"
                       >
                         Mobile Number <span className="text-[#F59E0B]">*</span>
                       </label>
@@ -337,7 +337,7 @@ export default function BookingPage() {
                     <div>
                       <label
                         htmlFor="pickupLocation"
-                        className="block text-sm font-normal text-[#211A2B]"
+                        className="block text-sm font-normal text-[#171717]"
                       >
                         Pickup Location <span className="text-[#F59E0B]">*</span>
                       </label>
@@ -361,7 +361,7 @@ export default function BookingPage() {
                     <div>
                       <label
                         htmlFor="destination"
-                        className="block text-sm font-normal text-[#211A2B]"
+                        className="block text-sm font-normal text-[#171717]"
                       >
                         Destination <span className="text-[#F59E0B]">*</span>
                       </label>
@@ -385,7 +385,7 @@ export default function BookingPage() {
                     <div>
                       <label
                         htmlFor="travelDate"
-                        className="block text-sm font-normal text-[#211A2B]"
+                        className="block text-sm font-normal text-[#171717]"
                       >
                         Travel Date <span className="text-[#F59E0B]">*</span>
                       </label>
@@ -409,7 +409,7 @@ export default function BookingPage() {
                     <div>
                       <label
                         htmlFor="travelTime"
-                        className="block text-sm font-normal text-[#211A2B]"
+                        className="block text-sm font-normal text-[#171717]"
                       >
                         Travel Time <span className="text-[#F59E0B]">*</span>
                       </label>
@@ -445,7 +445,7 @@ export default function BookingPage() {
                     <div>
                       <label
                         htmlFor="tripType"
-                        className="block text-sm font-normal text-[#211A2B]"
+                        className="block text-sm font-normal text-[#171717]"
                       >
                         Trip Type <span className="text-[#F59E0B]">*</span>
                       </label>
@@ -473,7 +473,7 @@ export default function BookingPage() {
                     <div>
                       <label
                         htmlFor="passengers"
-                        className="block text-sm font-normal text-[#211A2B]"
+                        className="block text-sm font-normal text-[#171717]"
                       >
                         Number of Passengers <span className="text-[#F59E0B]">*</span>
                       </label>
@@ -498,7 +498,7 @@ export default function BookingPage() {
                     <div className="sm:col-span-2">
                       <label
                         htmlFor="additionalRequirements"
-                        className="block text-sm font-normal text-[#211A2B]"
+                        className="block text-sm font-normal text-[#171717]"
                       >
                         Additional Requirements (Optional)
                       </label>
@@ -522,7 +522,7 @@ export default function BookingPage() {
                 </div>
 
                 <div className="flex flex-col items-start justify-between gap-4 border-t border-[#E9E3EF] pt-6 sm:flex-row sm:items-center">
-                  <p className="text-xs text-[#4D4557]">
+                  <p className="text-xs text-[#292929]">
                     Submitting a request does not automatically confirm a booking.
                   </p>
                   <Button type="submit" size="lg" disabled={submitting} className="w-full sm:w-auto">
@@ -555,39 +555,39 @@ export default function BookingPage() {
                 </h2>
                 <dl className="mt-4 divide-y divide-[#E9E3EF] text-sm">
                   <div className="flex items-start justify-between gap-4 py-2.5">
-                    <dt className="text-xs uppercase tracking-[0.06em] text-[#4D4557]">Trip Type</dt>
-                    <dd className="text-right text-[#211A2B]">
+                    <dt className="text-xs uppercase tracking-[0.06em] text-[#000000]">Trip Type</dt>
+                    <dd className="text-right text-[#171717]">
                       {selectedTripType || 'Select a service'}
                     </dd>
                   </div>
                   <div className="flex items-start justify-between gap-4 py-2.5">
-                    <dt className="text-xs uppercase tracking-[0.06em] text-[#4D4557]">Pickup</dt>
-                    <dd className="max-w-[60%] break-words text-right text-[#211A2B]">
+                    <dt className="text-xs uppercase tracking-[0.06em] text-[#000000]">Pickup</dt>
+                    <dd className="max-w-[60%] break-words text-right text-[#171717]">
                       {form.pickupLocation.trim() || 'Not specified yet'}
                     </dd>
                   </div>
                   <div className="flex items-start justify-between gap-4 py-2.5">
-                    <dt className="text-xs uppercase tracking-[0.06em] text-[#4D4557]">Drop</dt>
-                    <dd className="max-w-[60%] break-words text-right text-[#211A2B]">
+                    <dt className="text-xs uppercase tracking-[0.06em] text-[#000000]">Drop</dt>
+                    <dd className="max-w-[60%] break-words text-right text-[#171717]">
                       {form.destination.trim() || 'Not specified yet'}
                     </dd>
                   </div>
                   <div className="flex items-start justify-between gap-4 py-2.5">
-                    <dt className="text-xs uppercase tracking-[0.06em] text-[#4D4557]">Travel Date</dt>
-                    <dd className="text-right text-[#211A2B]">
+                    <dt className="text-xs uppercase tracking-[0.06em] text-[#000000]">Travel Date</dt>
+                    <dd className="text-right text-[#171717]">
                       {form.travelDate || 'Not selected yet'}
                     </dd>
                   </div>
                   <div className="flex items-start justify-between gap-4 py-2.5">
-                    <dt className="text-xs uppercase tracking-[0.06em] text-[#4D4557]">Passengers</dt>
-                    <dd className="text-right text-[#211A2B]">
+                    <dt className="text-xs uppercase tracking-[0.06em] text-[#000000]">Passengers</dt>
+                    <dd className="text-right text-[#171717]">
                       {form.passengers
                         ? `${form.passengers} passenger${String(form.passengers) === '1' ? '' : 's'}`
                         : '1 passenger'}
                     </dd>
                   </div>
                 </dl>
-                <p className="mt-3 text-xs leading-relaxed text-[#4D4557]">
+                <p className="mt-3 text-xs leading-relaxed text-[#292929]">
                   Preview only — final coordination follows direct contact from our travel desk.
                 </p>
               </div>
@@ -609,7 +609,7 @@ export default function BookingPage() {
                     />
                     <h2 className="font-display text-base font-normal">Direct Travel Desk</h2>
                   </div>
-                  <p className="mt-2 text-sm leading-relaxed text-[#4D4557]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#292929]">
                     Prefer to speak directly with our team? Reach us on our verified numbers.
                   </p>
                   <div className="mt-4 space-y-2.5 text-sm text-[#3B0764]">

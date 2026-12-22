@@ -9,8 +9,8 @@
   --color-surface-white: #FFFFFF;
   --color-surface-lavender: #F4ECFA;
   --color-surface-pale: #FAF7FC;
-  --color-text-dark: #211A2B;
-  --color-text-muted: #4D4557;
+  --color-text-dark: #171717;
+  --color-text-muted: #292929;
   --color-border-soft: #E9E3EF;
 
   --font-display: "Gilda Display", ui-serif, Georgia, serif;
@@ -24,7 +24,7 @@
     font-family: var(--font-sans);
     font-weight: 400;
     line-height: 1.6;
-    color: #211A2B;
+    color: #171717;
     background-color: #FFFFFF;
     scroll-behavior: smooth;
     text-rendering: optimizeLegibility;

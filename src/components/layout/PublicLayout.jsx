@@ -59,11 +59,11 @@ export default function PublicLayout() {
     `relative py-1.5 text-base font-normal tracking-[0.015em] transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:transition-transform after:duration-200 ${
       isActive
         ? 'text-[#3B0764] after:scale-x-100 after:bg-[#F59E0B]'
-        : 'text-[#211A2B] hover:text-[#3B0764] after:scale-x-0 after:bg-[#F59E0B] hover:after:scale-x-100'
+        : 'text-[#000000] hover:text-[#3B0764] after:scale-x-0 after:bg-[#F59E0B] hover:after:scale-x-100'
     }`;
 
   return (
-    <div className="flex min-h-screen flex-col overflow-x-clip bg-[#FFFFFF] text-[#211A2B]">
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-[#FFFFFF] text-[#171717]">
       {/* Compact Editorial Header */}
       <header className="sticky top-0 z-40 border-b border-[#E9E3EF]/90 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:px-8">
@@ -143,7 +143,7 @@ export default function PublicLayout() {
                   `rounded-xl px-3.5 py-2.5 text-base font-normal tracking-[0.01em] transition-colors ${
                     isActive
                       ? 'bg-[#FAF7FC] text-[#3B0764]'
-                      : 'text-[#211A2B] hover:bg-[#FAF7FC]/70 hover:text-[#3B0764]'
+                      : 'text-[#000000] hover:bg-[#FAF7FC]/70 hover:text-[#3B0764]'
                   }`
                 }
               >
@@ -200,7 +200,7 @@ export default function PublicLayout() {
             <p className="mt-5 font-display text-xl text-[#FFF4D6]">
               &ldquo;{companySettings.tagline}&rdquo;
             </p>
-            <p className="mt-2 max-w-sm text-sm leading-relaxed text-purple-100/90">
+            <p className="mt-2 max-w-sm text-sm leading-relaxed text-white/95">
               {companySettings.category} for {companySettings.businessType} in{' '}
               {companySettings.location}.
             </p>
@@ -219,7 +219,7 @@ export default function PublicLayout() {
             <h3 className="font-display text-sm font-normal uppercase tracking-[0.1em] text-[#F59E0B]">
               Explore
             </h3>
-            <ul className="mt-4 space-y-2.5 text-base text-purple-100/95">
+            <ul className="mt-4 space-y-2.5 text-base text-white">
               {NAV_LINKS.map((item) => (
                 <li key={item.to}>
                   <Link to={item.to} className="hover:text-[#F59E0B] transition-colors">
@@ -234,7 +234,7 @@ export default function PublicLayout() {
             <h3 className="font-display text-sm font-normal uppercase tracking-[0.1em] text-[#F59E0B]">
               Direct Contact
             </h3>
-            <ul className="mt-4 space-y-3.5 text-[15px] text-purple-100/95">
+            <ul className="mt-4 space-y-3.5 text-[15px] text-white">
               <li className="flex items-start gap-2.5">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#F59E0B]" aria-hidden="true" />
                 <div className="flex flex-col gap-1">
@@ -278,11 +278,11 @@ export default function PublicLayout() {
         </div>
 
         <div className="border-t border-white/10 bg-[#24033F]">
-          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-sm text-purple-100/85 sm:flex-row sm:px-6 lg:px-8">
+          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-sm text-white/90 sm:flex-row sm:px-6 lg:px-8">
             <p>
               &copy; {CURRENT_YEAR} {companySettings.name}. All rights reserved.
             </p>
-            <p className="text-purple-100/80">{companySettings.serviceCoverage}</p>
+            <p className="text-white/90">{companySettings.serviceCoverage}</p>
           </div>
         </div>
       </footer>

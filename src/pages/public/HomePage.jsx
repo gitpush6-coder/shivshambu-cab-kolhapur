@@ -134,7 +134,7 @@ export default function HomePage({ vehicles = [] }) {
               <h2 className="mt-2 font-display text-3xl font-normal text-[#3B0764] sm:text-4xl">
                 Explore Our Fleet
               </h2>
-              <p className="mt-2 max-w-2xl text-sm text-[#4D4557]">
+              <p className="mt-2 max-w-2xl text-sm text-[#292929]">
                 {fleetList.length} vehicle models available for travel from Kolhapur to all
                 Maharashtra. Representative model imagery is shown for reference; seating capacity
                 is as per vehicle model.
@@ -169,7 +169,7 @@ export default function HomePage({ vehicles = [] }) {
                     <div className="flex items-center justify-between gap-2 text-sm tracking-[0.02em]">
                       <span className="text-[#F59E0B]">{indexLabel}</span>
                       {vehicle.category && (
-                        <span className="rounded-full bg-[#FFF4D6] px-3 py-0.5 text-sm text-[#3B0764]">
+                        <span className="rounded-full bg-[#FFF4D6] px-3 py-0.5 text-sm text-[#000000]">
                           {vehicle.category}
                         </span>
                       )}
@@ -178,7 +178,7 @@ export default function HomePage({ vehicles = [] }) {
                     <h3 className="mt-2 font-display text-xl font-normal text-[#3B0764]">
                       {vehicle.name}
                     </h3>
-                    <p className="mt-1.5 pb-5 text-sm text-[#4D4557]">
+                    <p className="mt-1.5 pb-5 text-sm text-[#000000]">
                       Seating capacity: {vehicle.seatingCapacity || 'As per vehicle model'}
                     </p>
 
@@ -210,11 +210,11 @@ export default function HomePage({ vehicles = [] }) {
             <p className="mt-2 font-display text-xl text-[#F59E0B] sm:text-2xl">
               {aboutTagline}
             </p>
-            <p className="mt-4 text-base leading-relaxed text-[#4D4557]">{aboutDescription}</p>
+            <p className="mt-4 text-base leading-relaxed text-[#292929]">{aboutDescription}</p>
 
             <div className="mt-7 grid grid-cols-1 gap-4 border-t border-[#E9E3EF] pt-6 sm:grid-cols-2">
               <div>
-                <p className="font-display text-xs font-normal uppercase tracking-[0.08em] text-[#4D4557]">
+                <p className="font-display text-xs font-normal uppercase tracking-[0.08em] text-[#000000]">
                   Operating Hours
                 </p>
                 <p className="mt-1 font-display text-base font-normal text-[#3B0764]">
@@ -222,7 +222,7 @@ export default function HomePage({ vehicles = [] }) {
                 </p>
               </div>
               <div>
-                <p className="font-display text-xs font-normal uppercase tracking-[0.08em] text-[#4D4557]">
+                <p className="font-display text-xs font-normal uppercase tracking-[0.08em] text-[#000000]">
                   Service Coverage
                 </p>
                 <p className="mt-1 font-display text-base font-normal text-[#3B0764]">
@@ -352,7 +352,7 @@ export default function HomePage({ vehicles = [] }) {
                   <h3 className="mt-4 font-display text-lg font-normal text-[#3B0764]">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#4D4557]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#292929]">
                     {item.description}
                   </p>
                 </div>
@@ -411,7 +411,7 @@ export default function HomePage({ vehicles = [] }) {
                     <h3 className="mt-3 font-display text-xl font-normal text-[#3B0764]">
                       {item.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#4D4557]">
+                    <p className="mt-2 text-sm leading-relaxed text-[#292929]">
                       {item.description}
                     </p>
                   </div>
@@ -426,7 +426,7 @@ export default function HomePage({ vehicles = [] }) {
                 <h3 className="font-display text-2xl font-normal text-[#3B0764]">
                   Ready to plan your journey?
                 </h3>
-                <p className="mt-1 text-sm text-[#4D4557]">
+                <p className="mt-1 text-sm text-[#292929]">
                   Submit your trip request online or speak directly with our Kolhapur travel desk.
                 </p>
               </div>

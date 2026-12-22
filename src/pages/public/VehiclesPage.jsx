@@ -129,7 +129,7 @@ export default function VehiclesPage({ vehicles = [] }) {
                         className={`cursor-pointer min-h-[38px] rounded-full border px-4 py-1.5 font-display text-sm tracking-[0.02em] transition-colors ${
                           isSelected
                             ? 'border-[#3B0764] bg-[#3B0764] text-white'
-                            : 'border-[#E9E3EF] bg-white text-[#3B0764] hover:border-[#6D28A8]/50 hover:bg-[#FAF7FC]'
+                            : 'border-[#E9E3EF] bg-white text-[#000000] hover:border-[#6D28A8]/50 hover:bg-[#FAF7FC]'
                         }`}
                       >
                         {category}
@@ -137,7 +137,7 @@ export default function VehiclesPage({ vehicles = [] }) {
                     );
                   })}
                 </div>
-                <p className="font-display text-sm tracking-[0.02em] text-[#4D4557]">
+                <p className="font-display text-sm tracking-[0.02em] text-[#000000]">
                   Showing {filteredVehicles.length} of {displayVehicles.length}
                 </p>
               </div>
@@ -165,14 +165,14 @@ export default function VehiclesPage({ vehicles = [] }) {
                             {vehicle.name}
                           </h2>
                           {vehicle.category && (
-                            <span className="shrink-0 rounded-full bg-[#FFF4D6] px-3 py-0.5 text-sm tracking-[0.02em] text-[#3B0764]">
+                            <span className="shrink-0 rounded-full bg-[#FFF4D6] px-3 py-0.5 text-sm tracking-[0.02em] text-[#000000]">
                               {vehicle.category}
                             </span>
                           )}
                         </div>
 
                         <div className="mt-4 border-t border-[#E9E3EF] pt-4">
-                          <dl className="grid grid-cols-2 gap-3 pb-5 text-sm text-[#4D4557]">
+                          <dl className="grid grid-cols-2 gap-3 pb-5 text-sm text-[#000000]">
                             {seatingLabel && (
                               <div className="col-span-2 flex items-center gap-1.5">
                                 <Users className="h-3.5 w-3.5 text-[#3B0764]" aria-hidden="true" />
@@ -205,7 +205,7 @@ export default function VehiclesPage({ vehicles = [] }) {
                           </dl>
 
                           {vehicle.notes && (
-                            <p className="pb-5 text-sm leading-relaxed text-[#4D4557]">
+                            <p className="pb-5 text-sm leading-relaxed text-[#292929]">
                               {vehicle.notes}
                             </p>
                           )}

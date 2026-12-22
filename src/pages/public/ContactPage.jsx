@@ -102,7 +102,7 @@ export default function ContactPage() {
   };
 
   const inputClass = (field) =>
-    `mt-1.5 w-full rounded-xl border bg-[#FAF7FC]/50 px-3.5 py-2.5 text-sm text-[#211A2B] placeholder:text-[#4D4557]/70 focus:bg-white focus:outline-none focus:ring-2 transition-colors ${
+    `mt-1.5 w-full rounded-xl border bg-[#FAF7FC]/50 px-3.5 py-2.5 text-sm text-[#171717] placeholder:text-[#525252] focus:bg-white focus:outline-none focus:ring-2 transition-colors ${
       errors[field]
         ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-200'
         : 'border-[#E9E3EF] focus:border-[#3B0764] focus:ring-[#3B0764]/15'
@@ -119,7 +119,7 @@ export default function ContactPage() {
           <h1 className="mt-2 font-display text-3xl font-normal text-[#3B0764] sm:text-5xl">
             Get in <span className="font-display text-[#F59E0B]">Touch</span>
           </h1>
-          <p className="mt-3 max-w-2xl text-base text-[#4D4557]">
+          <p className="mt-3 max-w-2xl text-base text-[#292929]">
             Reach {companySettings.name} directly by phone or email, or send us a general enquiry.
           </p>
         </div>
@@ -137,7 +137,7 @@ export default function ContactPage() {
                     <h2 className="font-display text-xl font-normal text-[#3B0764]">
                       Enquiry Received
                     </h2>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#4D4557]">
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#292929]">
                       Thank you for contacting {companySettings.name}. Our team will review your
                       enquiry and get back to you. For immediate assistance, please call or email us
                       directly.
@@ -161,7 +161,7 @@ export default function ContactPage() {
                 className="flex w-full flex-col rounded-3xl border border-[#E9E3EF] bg-white p-6 shadow-xs sm:p-8"
               >
                 <h2 className="font-display text-xl font-normal text-[#3B0764]">Send an Enquiry</h2>
-                <p className="mt-1 text-sm text-[#4D4557]">
+                <p className="mt-1 text-sm text-[#292929]">
                   Have a general question? Fill out the form below.
                 </p>
 
@@ -177,7 +177,7 @@ export default function ContactPage() {
 
                 <div className="mb-6 mt-6 grid gap-5 sm:grid-cols-2 lg:flex-1 lg:grid-rows-[auto_auto_1fr]">
                   <div>
-                    <label htmlFor="name" className="block text-sm font-normal text-[#211A2B]">
+                    <label htmlFor="name" className="block text-sm font-normal text-[#171717]">
                       Your Name <span className="text-[#F59E0B]">*</span>
                     </label>
                     <input
@@ -200,7 +200,7 @@ export default function ContactPage() {
                   <div>
                     <label
                       htmlFor="mobileNumber"
-                      className="block text-sm font-normal text-[#211A2B]"
+                      className="block text-sm font-normal text-[#171717]"
                     >
                       Mobile Number <span className="text-[#F59E0B]">*</span>
                     </label>
@@ -222,7 +222,7 @@ export default function ContactPage() {
                   </div>
 
                   <div>
-                    <label htmlFor="email" className="block text-sm font-normal text-[#211A2B]">
+                    <label htmlFor="email" className="block text-sm font-normal text-[#171717]">
                       Email (Optional)
                     </label>
                     <input
@@ -243,7 +243,7 @@ export default function ContactPage() {
                   </div>
 
                   <div>
-                    <label htmlFor="subject" className="block text-sm font-normal text-[#211A2B]">
+                    <label htmlFor="subject" className="block text-sm font-normal text-[#171717]">
                       Subject <span className="text-[#F59E0B]">*</span>
                     </label>
                     <input
@@ -264,7 +264,7 @@ export default function ContactPage() {
                   </div>
 
                   <div className="sm:col-span-2 lg:flex lg:flex-col">
-                    <label htmlFor="message" className="block text-sm font-normal text-[#211A2B]">
+                    <label htmlFor="message" className="block text-sm font-normal text-[#171717]">
                       Message <span className="text-[#F59E0B]">*</span>
                     </label>
                     <textarea
@@ -317,7 +317,7 @@ export default function ContactPage() {
                     <h2 className="font-display text-base font-normal text-[#3B0764]">
                       Phone Numbers
                     </h2>
-                    <div className="mt-2 space-y-1.5 text-sm text-[#211A2B]">
+                    <div className="mt-2 space-y-1.5 text-sm text-[#171717]">
                       <p>
                         <a
                           href={companySettings.primaryPhoneHref}
@@ -364,7 +364,7 @@ export default function ContactPage() {
                     <h2 className="font-display text-base font-normal text-[#3B0764]">
                       Email Addresses
                     </h2>
-                    <div className="mt-2 space-y-1.5 break-all text-sm text-[#211A2B]">
+                    <div className="mt-2 space-y-1.5 break-all text-sm text-[#171717]">
                       <p>
                         <a
                           href={companySettings.emailHref}

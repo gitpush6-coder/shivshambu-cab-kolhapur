@@ -14,9 +14,9 @@ export default function EmptyState({
       <div className="mb-3.5 flex h-12 w-12 items-center justify-center rounded-xl bg-[#FFF4D6] text-[#F59E0B]">
         <Icon className="h-6 w-6" />
       </div>
-      <h3 className="font-display text-base font-semibold text-[#211A2B]">{title}</h3>
+      <h3 className="font-display text-base font-semibold text-[#171717]">{title}</h3>
       {description && (
-        <p className="mt-1.5 max-w-md text-sm leading-relaxed text-[#4D4557]">{description}</p>
+        <p className="mt-1.5 max-w-md text-sm leading-relaxed text-[#292929]">{description}</p>
       )}
       {action && <div className="mt-5">{action}</div>}
     </div>

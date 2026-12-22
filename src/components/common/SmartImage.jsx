@@ -19,7 +19,7 @@ export default function SmartImage({
   if (!src || status === 'error') {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-[#FAF7FC] text-[#4D4557] ${containerClassName} ${className}`}
+        className={`flex flex-col items-center justify-center bg-[#FAF7FC] text-[#292929] ${containerClassName} ${className}`}
         role="img"
         aria-label={alt || fallbackText}
       >
