@@ -75,11 +75,11 @@ export default function HeroTripPanel({ className = '', idPrefix = 'hero' }) {
               className="h-4 w-4 object-contain sm:h-5 sm:w-5"
             />
           </div>
-          <span className="text-sm font-semibold text-[#3B0764]">
+          <span className="text-sm font-normal text-[#3B0764]">
             Plan Your Trip Request
           </span>
         </div>
-        <span className="inline-flex items-center gap-1.5 font-display text-[10px] font-medium uppercase tracking-wider text-[#716B78] sm:text-[11px]">
+        <span className="inline-flex items-center gap-1.5 font-display text-[10px] font-normal uppercase tracking-wider text-[#4D4557] sm:text-[11px]">
           <Clock className="h-3.5 w-3.5 text-[#F59E0B]" aria-hidden="true" />
           Confirmed by Travel Desk
         </span>
@@ -89,7 +89,7 @@ export default function HeroTripPanel({ className = '', idPrefix = 'hero' }) {
         <div>
           <label
             htmlFor={`${idPrefix}-pickup`}
-            className="block font-display text-[10px] font-semibold uppercase tracking-wider text-[#3B0764] sm:text-[11px]"
+            className="block font-display text-[10px] font-normal uppercase tracking-wider text-[#3B0764] sm:text-[11px]"
           >
             Pickup Location
           </label>
@@ -99,14 +99,14 @@ export default function HeroTripPanel({ className = '', idPrefix = 'hero' }) {
             value={quickTrip.pickup}
             onChange={(e) => setQuickTrip((p) => ({ ...p, pickup: e.target.value }))}
             placeholder="e.g. Kolhapur"
-            className="mt-1 w-full rounded-xl border border-[#E9E3EF] bg-[#FAF7FC] px-3 py-2 text-sm text-[#211A2B] placeholder:text-[#716B78]/70 focus:border-[#3B0764] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3B0764]/15 sm:px-3.5 sm:py-2.5"
+            className="mt-1 w-full rounded-xl border border-[#E9E3EF] bg-[#FAF7FC] px-3 py-2 text-sm text-[#211A2B] placeholder:text-[#4D4557]/70 focus:border-[#3B0764] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3B0764]/15 sm:px-3.5 sm:py-2.5"
           />
         </div>
 
         <div>
           <label
             htmlFor={`${idPrefix}-destination`}
-            className="block font-display text-[10px] font-semibold uppercase tracking-wider text-[#3B0764] sm:text-[11px]"
+            className="block font-display text-[10px] font-normal uppercase tracking-wider text-[#3B0764] sm:text-[11px]"
           >
             Destination
           </label>
@@ -116,14 +116,14 @@ export default function HeroTripPanel({ className = '', idPrefix = 'hero' }) {
             value={quickTrip.destination}
             onChange={(e) => setQuickTrip((p) => ({ ...p, destination: e.target.value }))}
             placeholder="Where are you travelling?"
-            className="mt-1 w-full rounded-xl border border-[#E9E3EF] bg-[#FAF7FC] px-3 py-2 text-sm text-[#211A2B] placeholder:text-[#716B78]/70 focus:border-[#3B0764] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3B0764]/15 sm:px-3.5 sm:py-2.5"
+            className="mt-1 w-full rounded-xl border border-[#E9E3EF] bg-[#FAF7FC] px-3 py-2 text-sm text-[#211A2B] placeholder:text-[#4D4557]/70 focus:border-[#3B0764] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3B0764]/15 sm:px-3.5 sm:py-2.5"
           />
         </div>
 
         <div>
           <label
             htmlFor={`${idPrefix}-date`}
-            className="block font-display text-[10px] font-semibold uppercase tracking-wider text-[#3B0764] sm:text-[11px]"
+            className="block font-display text-[10px] font-normal uppercase tracking-wider text-[#3B0764] sm:text-[11px]"
           >
             Travel Date
           </label>
@@ -140,7 +140,7 @@ export default function HeroTripPanel({ className = '', idPrefix = 'hero' }) {
         <div>
           <label
             htmlFor={`${idPrefix}-trip-type`}
-            className="block font-display text-[10px] font-semibold uppercase tracking-wider text-[#3B0764] sm:text-[11px]"
+            className="block font-display text-[10px] font-normal uppercase tracking-wider text-[#3B0764] sm:text-[11px]"
           >
             Trip Type
           </label>

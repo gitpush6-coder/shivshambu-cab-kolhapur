@@ -49,12 +49,12 @@ export default function CinematicScrollHero() {
 
           <div className="relative mx-auto flex min-h-[82vh] max-w-7xl flex-col justify-center px-4 pb-14 pt-12 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/25 px-3.5 py-1.5 font-display text-[11px] font-medium uppercase tracking-[0.2em] text-white backdrop-blur-sm">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/25 px-3.5 py-1.5 font-display text-[11px] font-normal uppercase tracking-[0.2em] text-white backdrop-blur-sm">
                 <MapPin className="h-3.5 w-3.5 text-[#F59E0B]" aria-hidden="true" />
                 {companySettings.location}
               </span>
 
-              <h1 className="mt-4 font-display text-[clamp(2rem,4.8vw,3.75rem)] leading-[1.08] tracking-[-0.02em] text-white">
+              <h1 className="mt-4 font-display text-[clamp(2rem,4.8vw,3.75rem)] font-normal leading-[1.08] tracking-[-0.02em] text-white">
                 Where would you like to go?
               </h1>
 
@@ -142,12 +142,12 @@ export default function CinematicScrollHero() {
         >
           <div className="my-auto w-full">
             <div className="mb-3.5 max-w-2xl sm:mb-6">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/25 px-3 py-1 font-display text-[10px] font-medium uppercase tracking-[0.2em] text-white backdrop-blur-sm sm:px-3.5 sm:py-1.5 sm:text-[11px]">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/25 px-3 py-1 font-display text-[10px] font-normal uppercase tracking-[0.2em] text-white backdrop-blur-sm sm:px-3.5 sm:py-1.5 sm:text-[11px]">
                 <MapPin className="h-3.5 w-3.5 text-[#F59E0B]" aria-hidden="true" />
                 {companySettings.location}
               </span>
 
-              <h1 className="mt-3 font-display text-[clamp(1.85rem,4.8vw,3.75rem)] leading-[1.08] tracking-[-0.02em] text-white drop-shadow-[0_6px_28px_rgba(36,3,63,0.55)] sm:mt-4">
+              <h1 className="mt-3 font-display text-[clamp(1.85rem,4.8vw,3.75rem)] font-normal leading-[1.08] tracking-[-0.02em] text-white drop-shadow-[0_6px_28px_rgba(36,3,63,0.55)] sm:mt-4">
                 Where would you like to go?
               </h1>
 
@@ -170,12 +170,12 @@ export default function CinematicScrollHero() {
           }}
         >
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/25 px-3.5 py-1.5 font-display text-[11px] font-medium uppercase tracking-[0.2em] text-white backdrop-blur-sm">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/25 px-3.5 py-1.5 font-display text-[11px] font-normal uppercase tracking-[0.2em] text-white backdrop-blur-sm">
               <MapPin className="h-3.5 w-3.5 text-[#F59E0B]" aria-hidden="true" />
               {companySettings.location}
             </span>
 
-            <h2 className="mt-5 font-display text-[clamp(2.5rem,5.6vw,4.85rem)] leading-[1.04] tracking-[-0.02em] text-white drop-shadow-[0_6px_28px_rgba(36,3,63,0.55)]">
+            <h2 className="mt-5 font-display text-[clamp(2.5rem,5.6vw,4.85rem)] font-normal leading-[1.04] tracking-[-0.02em] text-white drop-shadow-[0_6px_28px_rgba(36,3,63,0.55)]">
               Your Trusted
               <br />
               <span className="text-[#F59E0B]">Travel Partner</span>
@@ -213,10 +213,10 @@ export default function CinematicScrollHero() {
           }}
         >
           <div className="max-w-xl">
-            <span className="inline-block rounded-full border border-white/25 bg-[#24033F]/80 px-3.5 py-1 font-display text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F59E0B] backdrop-blur-sm">
+            <span className="inline-block rounded-full border border-white/25 bg-[#24033F]/80 px-3.5 py-1 font-display text-[11px] font-normal uppercase tracking-[0.2em] text-[#F59E0B] backdrop-blur-sm">
               {companySettings.serviceCoverage}
             </span>
-            <h2 className="mt-4 font-display text-3xl leading-tight text-white drop-shadow-md sm:text-5xl">
+            <h2 className="mt-4 font-display text-3xl font-normal leading-tight text-white drop-shadow-md sm:text-5xl">
               Every road from Kolhapur,{' '}
               <span className="font-display text-[#F59E0B]">
                 coordinated personally.

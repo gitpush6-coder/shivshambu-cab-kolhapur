@@ -22,6 +22,8 @@
 @layer base {
   html {
     font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.6;
     color: #211A2B;
     background-color: #FFFFFF;
     scroll-behavior: smooth;
@@ -29,6 +31,7 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
+    font-weight: 400;
     letter-spacing: -0.02em;
   }
 }

@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Phone, Mail, MapPin, Send, AlertCircle, CheckCircle2, MessageCircle } from 'lucide-react';
+import { Phone, Mail, Send, AlertCircle, CheckCircle2, MessageCircle } from 'lucide-react';
 import Button from '../../components/common/Button';
 import SmartImage from '../../components/common/SmartImage';
 import { useSiteData } from '../../context/SiteDataContext';
@@ -102,7 +102,7 @@ export default function ContactPage() {
   };
 
   const inputClass = (field) =>
-    `mt-1.5 w-full rounded-xl border bg-[#FAF7FC]/50 px-3.5 py-2.5 text-sm text-[#211A2B] placeholder:text-[#716B78]/70 focus:bg-white focus:outline-none focus:ring-2 transition-colors ${
+    `mt-1.5 w-full rounded-xl border bg-[#FAF7FC]/50 px-3.5 py-2.5 text-sm text-[#211A2B] placeholder:text-[#4D4557]/70 focus:bg-white focus:outline-none focus:ring-2 transition-colors ${
       errors[field]
         ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-200'
         : 'border-[#E9E3EF] focus:border-[#3B0764] focus:ring-[#3B0764]/15'
@@ -113,33 +113,202 @@ export default function ContactPage() {
       {/* Header */}
       <section className="border-b border-[#E9E3EF] bg-[#FAF7FC] py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <span className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-[#F59E0B]">
+          <span className="font-display text-xs font-normal uppercase tracking-[0.2em] text-[#F59E0B]">
             Contact
           </span>
           <h1 className="mt-2 font-display text-3xl font-normal text-[#3B0764] sm:text-5xl">
             Get in <span className="font-display text-[#F59E0B]">Touch</span>
           </h1>
-          <p className="mt-3 max-w-2xl text-base text-[#716B78]">
+          <p className="mt-3 max-w-2xl text-base text-[#4D4557]">
             Reach {companySettings.name} directly by phone or email, or send us a general enquiry.
           </p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-12">
-          {/* Visual & Unified Travel Desk Directory */}
-          <div className="space-y-6 lg:col-span-5">
-            <div className="overflow-hidden rounded-2xl border border-[#E9E3EF]">
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-10">
+          {/* Left Side — Enquiry Form */}
+          <div className="lg:col-span-7 lg:flex">
+            {submitted ? (
+              <div className="flex w-full flex-col justify-between rounded-3xl border border-[#E9E3EF] bg-[#FAF7FC] p-6 sm:p-8">
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-[#3B0764]" />
+                  <div>
+                    <h2 className="font-display text-xl font-normal text-[#3B0764]">
+                      Enquiry Received
+                    </h2>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#4D4557]">
+                      Thank you for contacting {companySettings.name}. Our team will review your
+                      enquiry and get back to you. For immediate assistance, please call or email us
+                      directly.
+                    </p>
+                  </div>
+                </div>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Button href={companySettings.primaryPhoneHref}>
+                    <Phone className="h-4 w-4" />
+                    Call {companySettings.primaryPhone}
+                  </Button>
+                  <Button variant="outline" onClick={() => setSubmitted(false)}>
+                    Send Another Message
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <form
+                onSubmit={handleSubmit}
+                noValidate
+                className="flex w-full flex-col rounded-3xl border border-[#E9E3EF] bg-white p-6 shadow-xs sm:p-8"
+              >
+                <h2 className="font-display text-xl font-normal text-[#3B0764]">Send an Enquiry</h2>
+                <p className="mt-1 text-sm text-[#4D4557]">
+                  Have a general question? Fill out the form below.
+                </p>
+
+                {submitError && (
+                  <div
+                    role="alert"
+                    className="mt-5 flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"
+                  >
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+                    <span>{submitError}</span>
+                  </div>
+                )}
+
+                <div className="mb-6 mt-6 grid gap-5 sm:grid-cols-2 lg:flex-1 lg:grid-rows-[auto_auto_1fr]">
+                  <div>
+                    <label htmlFor="name" className="block text-sm font-normal text-[#211A2B]">
+                      Your Name <span className="text-[#F59E0B]">*</span>
+                    </label>
+                    <input
+                      id="name"
+                      name="name"
+                      type="text"
+                      value={form.name}
+                      onChange={handleChange}
+                      placeholder="Enter your name"
+                      className={inputClass('name')}
+                    />
+                    {errors.name && (
+                      <p className="mt-1 flex items-center gap-1 text-xs text-rose-600">
+                        <AlertCircle className="h-3.5 w-3.5" />
+                        {errors.name}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="mobileNumber"
+                      className="block text-sm font-normal text-[#211A2B]"
+                    >
+                      Mobile Number <span className="text-[#F59E0B]">*</span>
+                    </label>
+                    <input
+                      id="mobileNumber"
+                      name="mobileNumber"
+                      type="tel"
+                      value={form.mobileNumber}
+                      onChange={handleChange}
+                      placeholder="e.g. 9876543210"
+                      className={inputClass('mobileNumber')}
+                    />
+                    {errors.mobileNumber && (
+                      <p className="mt-1 flex items-center gap-1 text-xs text-rose-600">
+                        <AlertCircle className="h-3.5 w-3.5" />
+                        {errors.mobileNumber}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label htmlFor="email" className="block text-sm font-normal text-[#211A2B]">
+                      Email (Optional)
+                    </label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      value={form.email}
+                      onChange={handleChange}
+                      placeholder="you@example.com"
+                      className={inputClass('email')}
+                    />
+                    {errors.email && (
+                      <p className="mt-1 flex items-center gap-1 text-xs text-rose-600">
+                        <AlertCircle className="h-3.5 w-3.5" />
+                        {errors.email}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label htmlFor="subject" className="block text-sm font-normal text-[#211A2B]">
+                      Subject <span className="text-[#F59E0B]">*</span>
+                    </label>
+                    <input
+                      id="subject"
+                      name="subject"
+                      type="text"
+                      value={form.subject}
+                      onChange={handleChange}
+                      placeholder="How can we help?"
+                      className={inputClass('subject')}
+                    />
+                    {errors.subject && (
+                      <p className="mt-1 flex items-center gap-1 text-xs text-rose-600">
+                        <AlertCircle className="h-3.5 w-3.5" />
+                        {errors.subject}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="sm:col-span-2 lg:flex lg:flex-col">
+                    <label htmlFor="message" className="block text-sm font-normal text-[#211A2B]">
+                      Message <span className="text-[#F59E0B]">*</span>
+                    </label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      rows={4}
+                      value={form.message}
+                      onChange={handleChange}
+                      placeholder="Write your enquiry details here..."
+                      className={`${inputClass('message')} lg:min-h-[7.5rem] lg:flex-1`}
+                    />
+                    {errors.message && (
+                      <p className="mt-1 flex items-center gap-1 text-xs text-rose-600">
+                        <AlertCircle className="h-3.5 w-3.5" />
+                        {errors.message}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                <div className="flex justify-end border-t border-[#E9E3EF] pt-5">
+                  <Button type="submit" size="lg" disabled={submitting} className="w-full sm:w-auto">
+                    <Send className="h-4 w-4" />
+                    {submitting ? 'Sending Enquiry...' : 'Send Enquiry'}
+                  </Button>
+                </div>
+              </form>
+            )}
+          </div>
+
+          {/* Right Side — Photo and Contact Information */}
+          <div className="grid gap-6 md:grid-cols-2 lg:col-span-5 lg:flex lg:flex-col">
+            <div className="overflow-hidden rounded-2xl border border-[#E9E3EF] lg:shrink-0">
               <SmartImage
                 src="/assets/images/sunset-highway.jpg"
                 alt="Highway road at sunset"
-                containerClassName="aspect-[16/9] w-full"
+                priority
+                containerClassName="aspect-[16/9] md:h-full md:aspect-auto lg:aspect-[16/9] lg:h-auto w-full"
               />
             </div>
 
-            <div className="divide-y divide-[#E9E3EF] rounded-2xl border border-[#E9E3EF] bg-[#FAF7FC]">
+            <div className="divide-y divide-[#E9E3EF] rounded-2xl border border-[#E9E3EF] bg-[#FAF7FC] lg:flex lg:flex-1 lg:flex-col lg:justify-center">
               {/* Phone Numbers */}
-              <div className="p-6">
+              <div className="p-5 sm:p-6">
                 <div className="flex items-start gap-3.5">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF4D6] text-[#F59E0B]">
                     <Phone className="h-5 w-5" aria-hidden="true" />
@@ -152,7 +321,7 @@ export default function ContactPage() {
                       <p>
                         <a
                           href={companySettings.primaryPhoneHref}
-                          className="hover:text-[#F59E0B] transition-colors"
+                          className="transition-colors hover:text-[#F59E0B]"
                         >
                           {companySettings.primaryPhone} &mdash; {companySettings.primaryOwner}
                         </a>
@@ -160,7 +329,7 @@ export default function ContactPage() {
                       <p>
                         <a
                           href={companySettings.secondaryPhoneHref}
-                          className="hover:text-[#F59E0B] transition-colors"
+                          className="transition-colors hover:text-[#F59E0B]"
                         >
                           {companySettings.secondaryPhone} &mdash; {companySettings.secondaryOwner}
                         </a>
@@ -186,7 +355,7 @@ export default function ContactPage() {
               </div>
 
               {/* Email Addresses */}
-              <div className="p-6">
+              <div className="p-5 sm:p-6">
                 <div className="flex items-start gap-3.5">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF4D6] text-[#F59E0B]">
                     <Mail className="h-5 w-5" aria-hidden="true" />
@@ -195,11 +364,11 @@ export default function ContactPage() {
                     <h2 className="font-display text-base font-normal text-[#3B0764]">
                       Email Addresses
                     </h2>
-                    <div className="mt-2 space-y-1.5 text-sm text-[#211A2B] break-all">
+                    <div className="mt-2 space-y-1.5 break-all text-sm text-[#211A2B]">
                       <p>
                         <a
                           href={companySettings.emailHref}
-                          className="hover:text-[#F59E0B] transition-colors"
+                          className="transition-colors hover:text-[#F59E0B]"
                         >
                           {companySettings.email}
                         </a>
@@ -207,7 +376,7 @@ export default function ContactPage() {
                       <p>
                         <a
                           href={companySettings.secondaryEmailHref}
-                          className="hover:text-[#F59E0B] transition-colors"
+                          className="transition-colors hover:text-[#F59E0B]"
                         >
                           {companySettings.secondaryEmail}
                         </a>
@@ -216,198 +385,7 @@ export default function ContactPage() {
                   </div>
                 </div>
               </div>
-
-              {/* Location & Coverage */}
-              <div className="p-6">
-                <div className="flex items-start gap-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF4D6] text-[#F59E0B]">
-                    <MapPin className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <h2 className="font-display text-base font-normal text-[#3B0764]">
-                      Location &amp; Coverage
-                    </h2>
-                    <p className="mt-2 text-sm text-[#716B78]">{companySettings.location}</p>
-                    <p className="mt-1 text-xs text-[#3B0764]">
-                      {companySettings.serviceCoverage} &middot; {companySettings.operatingHours}
-                    </p>
-                    {companySettings.tagline && (
-                      <p className="mt-1.5 text-xs text-[#716B78]">
-                        &ldquo;{companySettings.tagline}&rdquo;
-                      </p>
-                    )}
-                  </div>
-                </div>
-              </div>
             </div>
-          </div>
-
-          {/* Enquiry Form */}
-          <div className="lg:col-span-7">
-            {submitted ? (
-              <div className="rounded-3xl border border-[#E9E3EF] bg-[#FAF7FC] p-6 sm:p-10">
-                <div className="flex items-start gap-3">
-                  <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-[#3B0764]" />
-                  <div>
-                    <h2 className="font-display text-xl font-normal text-[#3B0764]">
-                      Enquiry Received
-                    </h2>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#716B78]">
-                      Thank you for contacting {BUSINESS_INFO.name}. Our team will review your
-                      enquiry and get back to you. For immediate assistance, please call or email us
-                      directly.
-                    </p>
-                  </div>
-                </div>
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <Button href={BUSINESS_INFO.primaryPhoneHref}>
-                    <Phone className="h-4 w-4" />
-                    Call {BUSINESS_INFO.primaryPhone}
-                  </Button>
-                  <Button variant="outline" onClick={() => setSubmitted(false)}>
-                    Send Another Message
-                  </Button>
-                </div>
-              </div>
-            ) : (
-              <form
-                onSubmit={handleSubmit}
-                noValidate
-                className="rounded-3xl border border-[#E9E3EF] bg-white p-6 shadow-xs sm:p-8"
-              >
-                <h2 className="font-display text-xl font-normal text-[#3B0764]">Send an Enquiry</h2>
-                <p className="mt-1 text-sm text-[#716B78]">
-                  Have a general question? Fill out the form below.
-                </p>
-
-                {submitError && (
-                  <div
-                    role="alert"
-                    className="mt-5 flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"
-                  >
-                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
-                    <span>{submitError}</span>
-                  </div>
-                )}
-
-                <div className="mt-6 grid gap-5 sm:grid-cols-2">
-                  <div>
-                    <label htmlFor="name" className="block text-sm font-semibold text-[#211A2B]">
-                      Your Name <span className="text-[#F59E0B]">*</span>
-                    </label>
-                    <input
-                      id="name"
-                      name="name"
-                      type="text"
-                      value={form.name}
-                      onChange={handleChange}
-                      placeholder="Enter your name"
-                      className={inputClass('name')}
-                    />
-                    {errors.name && (
-                      <p className="mt-1 flex items-center gap-1 text-xs text-rose-600">
-                        <AlertCircle className="h-3.5 w-3.5" />
-                        {errors.name}
-                      </p>
-                    )}
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="mobileNumber"
-                      className="block text-sm font-semibold text-[#211A2B]"
-                    >
-                      Mobile Number <span className="text-[#F59E0B]">*</span>
-                    </label>
-                    <input
-                      id="mobileNumber"
-                      name="mobileNumber"
-                      type="tel"
-                      value={form.mobileNumber}
-                      onChange={handleChange}
-                      placeholder="e.g. 9876543210"
-                      className={inputClass('mobileNumber')}
-                    />
-                    {errors.mobileNumber && (
-                      <p className="mt-1 flex items-center gap-1 text-xs text-rose-600">
-                        <AlertCircle className="h-3.5 w-3.5" />
-                        {errors.mobileNumber}
-                      </p>
-                    )}
-                  </div>
-
-                  <div>
-                    <label htmlFor="email" className="block text-sm font-semibold text-[#211A2B]">
-                      Email (Optional)
-                    </label>
-                    <input
-                      id="email"
-                      name="email"
-                      type="email"
-                      value={form.email}
-                      onChange={handleChange}
-                      placeholder="you@example.com"
-                      className={inputClass('email')}
-                    />
-                    {errors.email && (
-                      <p className="mt-1 flex items-center gap-1 text-xs text-rose-600">
-                        <AlertCircle className="h-3.5 w-3.5" />
-                        {errors.email}
-                      </p>
-                    )}
-                  </div>
-
-                  <div>
-                    <label htmlFor="subject" className="block text-sm font-semibold text-[#211A2B]">
-                      Subject <span className="text-[#F59E0B]">*</span>
-                    </label>
-                    <input
-                      id="subject"
-                      name="subject"
-                      type="text"
-                      value={form.subject}
-                      onChange={handleChange}
-                      placeholder="How can we help?"
-                      className={inputClass('subject')}
-                    />
-                    {errors.subject && (
-                      <p className="mt-1 flex items-center gap-1 text-xs text-rose-600">
-                        <AlertCircle className="h-3.5 w-3.5" />
-                        {errors.subject}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="sm:col-span-2">
-                    <label htmlFor="message" className="block text-sm font-semibold text-[#211A2B]">
-                      Message <span className="text-[#F59E0B]">*</span>
-                    </label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      rows={4}
-                      value={form.message}
-                      onChange={handleChange}
-                      placeholder="Write your enquiry details here..."
-                      className={inputClass('message')}
-                    />
-                    {errors.message && (
-                      <p className="mt-1 flex items-center gap-1 text-xs text-rose-600">
-                        <AlertCircle className="h-3.5 w-3.5" />
-                        {errors.message}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                <div className="mt-6 flex justify-end border-t border-[#E9E3EF] pt-5">
-                  <Button type="submit" size="lg" disabled={submitting} className="w-full sm:w-auto">
-                    <Send className="h-4 w-4" />
-                    {submitting ? 'Sending Enquiry...' : 'Send Enquiry'}
-                  </Button>
-                </div>
-              </form>
-            )}
           </div>
         </div>
       </section>

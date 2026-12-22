@@ -128,13 +128,13 @@ export default function HomePage({ vehicles = [] }) {
         <Reveal>
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E9E3EF] pb-6">
             <div>
-              <span className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-[#F59E0B]">
+              <span className="font-display text-xs font-normal uppercase tracking-[0.2em] text-[#F59E0B]">
                 01 / Available Fleet
               </span>
               <h2 className="mt-2 font-display text-3xl font-normal text-[#3B0764] sm:text-4xl">
                 Explore Our Fleet
               </h2>
-              <p className="mt-2 max-w-2xl text-sm text-[#716B78]">
+              <p className="mt-2 max-w-2xl text-sm text-[#4D4557]">
                 {fleetList.length} vehicle models available for travel from Kolhapur to all
                 Maharashtra. Representative model imagery is shown for reference; seating capacity
                 is as per vehicle model.
@@ -169,14 +169,14 @@ export default function HomePage({ vehicles = [] }) {
                     <div className="flex items-center justify-between gap-2 text-xs uppercase tracking-[0.16em]">
                       <span className="text-[#F59E0B]">{indexLabel}</span>
                       {vehicle.category && (
-                        <span className="text-[#716B78]">{vehicle.category}</span>
+                        <span className="text-[#4D4557]">{vehicle.category}</span>
                       )}
                     </div>
 
                     <h3 className="mt-2 font-display text-xl font-normal text-[#3B0764]">
                       {vehicle.name}
                     </h3>
-                    <p className="mt-1.5 pb-5 text-xs text-[#716B78]">
+                    <p className="mt-1.5 pb-5 text-xs text-[#4D4557]">
                       Seating capacity: {vehicle.seatingCapacity || 'As per vehicle model'}
                     </p>
 
@@ -199,7 +199,7 @@ export default function HomePage({ vehicles = [] }) {
       <section className="border-t border-[#E9E3EF] bg-[#FAF7FC]/60 py-14 sm:py-20">
         <div className="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
           <Reveal className="lg:col-span-5">
-            <span className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-[#F59E0B]">
+            <span className="font-display text-xs font-normal uppercase tracking-[0.2em] text-[#F59E0B]">
               02 / Travel With Confidence
             </span>
             <h2 className="mt-2.5 font-display text-3xl font-normal leading-[1.12] tracking-tight text-[#3B0764] sm:text-4xl">
@@ -208,11 +208,11 @@ export default function HomePage({ vehicles = [] }) {
             <p className="mt-2 font-display text-xl text-[#F59E0B] sm:text-2xl">
               {aboutTagline}
             </p>
-            <p className="mt-4 text-base leading-relaxed text-[#716B78]">{aboutDescription}</p>
+            <p className="mt-4 text-base leading-relaxed text-[#4D4557]">{aboutDescription}</p>
 
             <div className="mt-7 grid grid-cols-1 gap-4 border-t border-[#E9E3EF] pt-6 sm:grid-cols-2">
               <div>
-                <p className="font-display text-[11px] font-semibold uppercase tracking-wider text-[#716B78]">
+                <p className="font-display text-[11px] font-normal uppercase tracking-wider text-[#4D4557]">
                   Operating Hours
                 </p>
                 <p className="mt-1 font-display text-sm font-normal text-[#3B0764]">
@@ -220,7 +220,7 @@ export default function HomePage({ vehicles = [] }) {
                 </p>
               </div>
               <div>
-                <p className="font-display text-[11px] font-semibold uppercase tracking-wider text-[#716B78]">
+                <p className="font-display text-[11px] font-normal uppercase tracking-wider text-[#4D4557]">
                   Service Coverage
                 </p>
                 <p className="mt-1 font-display text-sm font-normal text-[#3B0764]">
@@ -274,7 +274,7 @@ export default function HomePage({ vehicles = [] }) {
 
         <Reveal className="relative mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <div className="max-w-2xl">
-            <span className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-[#F59E0B]">
+            <span className="font-display text-xs font-normal uppercase tracking-[0.2em] text-[#F59E0B]">
               03 / Service Coverage
             </span>
             <h2 className="mt-3 font-display text-3xl font-normal leading-tight text-white sm:text-5xl">
@@ -320,7 +320,7 @@ export default function HomePage({ vehicles = [] }) {
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <Reveal>
           <div className="max-w-2xl">
-            <span className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-[#F59E0B]">
+            <span className="font-display text-xs font-normal uppercase tracking-[0.2em] text-[#F59E0B]">
               04 / Why Choose Us
             </span>
             <h2 className="mt-2 font-display text-3xl font-normal text-[#3B0764] sm:text-4xl">
@@ -350,7 +350,7 @@ export default function HomePage({ vehicles = [] }) {
                   <h3 className="mt-4 font-display text-lg font-normal text-[#3B0764]">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#716B78]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#4D4557]">
                     {item.description}
                   </p>
                 </div>
@@ -366,14 +366,14 @@ export default function HomePage({ vehicles = [] }) {
           <Reveal>
             <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E9E3EF] pb-6">
               <div>
-                <span className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-[#F59E0B]">
+                <span className="font-display text-xs font-normal uppercase tracking-[0.2em] text-[#F59E0B]">
                   05 / Booking Process
                 </span>
                 <h2 className="mt-2 font-display text-3xl font-normal text-[#3B0764]">
                   How Trip Requests Work
                 </h2>
               </div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#E9E3EF] bg-white px-4 py-1.5 text-xs font-medium text-[#3B0764]">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#E9E3EF] bg-white px-4 py-1.5 text-xs font-normal text-[#3B0764]">
                 <img
                   src={safetyShieldIcon}
                   alt=""
@@ -392,7 +392,7 @@ export default function HomePage({ vehicles = [] }) {
                 <Reveal key={item.step} delay={idx * 90}>
                   <div className="border-l-2 border-[#E9E3EF] pl-6 transition-colors hover:border-[#F59E0B]">
                     <div className="flex items-center gap-3">
-                      <span className="font-display text-sm font-bold text-[#F59E0B]">
+                      <span className="font-display text-sm font-normal text-[#F59E0B]">
                         {item.step}
                       </span>
                       {item.iconSrc ? (
@@ -409,7 +409,7 @@ export default function HomePage({ vehicles = [] }) {
                     <h3 className="mt-3 font-display text-xl font-normal text-[#3B0764]">
                       {item.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#716B78]">
+                    <p className="mt-2 text-sm leading-relaxed text-[#4D4557]">
                       {item.description}
                     </p>
                   </div>
@@ -424,7 +424,7 @@ export default function HomePage({ vehicles = [] }) {
                 <h3 className="font-display text-2xl font-normal text-[#3B0764]">
                   Ready to plan your journey?
                 </h3>
-                <p className="mt-1 text-sm text-[#716B78]">
+                <p className="mt-1 text-sm text-[#4D4557]">
                   Submit your trip request online or speak directly with our Kolhapur travel desk.
                 </p>
               </div>
@@ -461,7 +461,7 @@ export default function HomePage({ vehicles = [] }) {
         <Reveal>
           <div className="grid gap-10 rounded-3xl border border-[#E9E3EF] bg-[#24033F] p-8 text-white sm:p-12 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6">
-              <span className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-[#F59E0B]">
+              <span className="font-display text-xs font-normal uppercase tracking-[0.2em] text-[#F59E0B]">
                 06 / Direct Contact
               </span>
               <h2 className="mt-3 font-display text-3xl font-normal text-white sm:text-4xl">
@@ -497,7 +497,7 @@ export default function HomePage({ vehicles = [] }) {
                 <div className="mt-3 space-y-2 text-sm">
                   <a
                     href={companySettings.primaryPhoneHref}
-                    className="flex items-center gap-2 font-semibold text-white hover:text-[#F59E0B]"
+                    className="flex items-center gap-2 font-normal text-white hover:text-[#F59E0B]"
                   >
                     <Phone className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
                     {companySettings.primaryPhone}
@@ -522,7 +522,7 @@ export default function HomePage({ vehicles = [] }) {
                 <div className="mt-3 space-y-2 text-sm">
                   <a
                     href={companySettings.secondaryPhoneHref}
-                    className="flex items-center gap-2 font-semibold text-white hover:text-[#F59E0B]"
+                    className="flex items-center gap-2 font-normal text-white hover:text-[#F59E0B]"
                   >
                     <Phone className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
                     {companySettings.secondaryPhone}

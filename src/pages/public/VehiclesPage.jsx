@@ -137,7 +137,7 @@ export default function VehiclesPage({ vehicles = [] }) {
                     );
                   })}
                 </div>
-                <p className="font-display text-xs uppercase tracking-[0.14em] text-[#716B78]">
+                <p className="font-display text-xs uppercase tracking-[0.14em] text-[#4D4557]">
                   Showing {filteredVehicles.length} of {displayVehicles.length}
                 </p>
               </div>
@@ -172,7 +172,7 @@ export default function VehiclesPage({ vehicles = [] }) {
                         </div>
 
                         <div className="mt-4 border-t border-[#E9E3EF] pt-4">
-                          <dl className="grid grid-cols-2 gap-3 pb-5 text-xs text-[#716B78]">
+                          <dl className="grid grid-cols-2 gap-3 pb-5 text-xs text-[#4D4557]">
                             {seatingLabel && (
                               <div className="col-span-2 flex items-center gap-1.5">
                                 <Users className="h-3.5 w-3.5 text-[#3B0764]" aria-hidden="true" />
@@ -205,7 +205,7 @@ export default function VehiclesPage({ vehicles = [] }) {
                           </dl>
 
                           {vehicle.notes && (
-                            <p className="pb-5 text-sm leading-relaxed text-[#716B78]">
+                            <p className="pb-5 text-sm leading-relaxed text-[#4D4557]">
                               {vehicle.notes}
                             </p>
                           )}

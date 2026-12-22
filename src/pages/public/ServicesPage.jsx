@@ -49,7 +49,7 @@ export default function ServicesPage({ services = [] }) {
               Travel &amp; Cab{' '}
               <span className="font-display text-[#F59E0B]">Services</span>
             </h1>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#716B78]">
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#4D4557]">
               {companySettings.name} provides dependable cab, taxi, and car rental services from
               Kolhapur to destinations across Maharashtra.
             </p>
@@ -126,7 +126,7 @@ export default function ServicesPage({ services = [] }) {
                         </h2>
                       </div>
                       {service.shortDescription && (
-                        <p className="mt-3 flex-1 text-sm leading-relaxed text-[#716B78]">
+                        <p className="mt-3 flex-1 text-sm leading-relaxed text-[#4D4557]">
                           {service.shortDescription}
                         </p>
                       )}
