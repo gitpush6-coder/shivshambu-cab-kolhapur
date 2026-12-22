@@ -31,9 +31,17 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    font-weight: 400;
     letter-spacing: -0.02em;
   }
+}
+
+/* Strengthen Gilda Display headings without adding another font */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-synthesis-weight: auto;
+  -webkit-text-stroke: 0.014em currentColor;
+  paint-order: stroke fill;
 }
 
 @keyframes heroReveal {
