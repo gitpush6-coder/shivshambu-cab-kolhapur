@@ -75,11 +75,11 @@ export default function HeroTripPanel({ className = '', idPrefix = 'hero' }) {
               className="h-4 w-4 object-contain sm:h-5 sm:w-5"
             />
           </div>
-          <span className="text-sm font-normal text-[#3B0764]">
+          <span className="text-base font-normal text-[#3B0764]">
             Plan Your Trip Request
           </span>
         </div>
-        <span className="inline-flex items-center gap-1.5 font-display text-[10px] font-normal uppercase tracking-wider text-[#4D4557] sm:text-[11px]">
+        <span className="inline-flex items-center gap-1.5 font-display text-xs font-normal uppercase tracking-[0.06em] text-[#4D4557]">
           <Clock className="h-3.5 w-3.5 text-[#F59E0B]" aria-hidden="true" />
           Confirmed by Travel Desk
         </span>
@@ -89,7 +89,7 @@ export default function HeroTripPanel({ className = '', idPrefix = 'hero' }) {
         <div>
           <label
             htmlFor={`${idPrefix}-pickup`}
-            className="block font-display text-[10px] font-normal uppercase tracking-wider text-[#3B0764] sm:text-[11px]"
+            className="block font-display text-xs font-normal uppercase tracking-[0.06em] text-[#3B0764]"
           >
             Pickup Location
           </label>
@@ -106,7 +106,7 @@ export default function HeroTripPanel({ className = '', idPrefix = 'hero' }) {
         <div>
           <label
             htmlFor={`${idPrefix}-destination`}
-            className="block font-display text-[10px] font-normal uppercase tracking-wider text-[#3B0764] sm:text-[11px]"
+            className="block font-display text-xs font-normal uppercase tracking-[0.06em] text-[#3B0764]"
           >
             Destination
           </label>
@@ -123,7 +123,7 @@ export default function HeroTripPanel({ className = '', idPrefix = 'hero' }) {
         <div>
           <label
             htmlFor={`${idPrefix}-date`}
-            className="block font-display text-[10px] font-normal uppercase tracking-wider text-[#3B0764] sm:text-[11px]"
+            className="block font-display text-xs font-normal uppercase tracking-[0.06em] text-[#3B0764]"
           >
             Travel Date
           </label>
@@ -140,7 +140,7 @@ export default function HeroTripPanel({ className = '', idPrefix = 'hero' }) {
         <div>
           <label
             htmlFor={`${idPrefix}-trip-type`}
-            className="block font-display text-[10px] font-normal uppercase tracking-wider text-[#3B0764] sm:text-[11px]"
+            className="block font-display text-xs font-normal uppercase tracking-[0.06em] text-[#3B0764]"
           >
             Trip Type
           </label>

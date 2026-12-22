@@ -113,7 +113,7 @@ export default function ContactPage() {
       {/* Header */}
       <section className="border-b border-[#E9E3EF] bg-[#FAF7FC] py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <span className="font-display text-xs font-normal uppercase tracking-[0.2em] text-[#F59E0B]">
+          <span className="font-display text-sm font-normal uppercase tracking-[0.12em] text-[#F59E0B]">
             Contact
           </span>
           <h1 className="mt-2 font-display text-3xl font-normal text-[#3B0764] sm:text-5xl">

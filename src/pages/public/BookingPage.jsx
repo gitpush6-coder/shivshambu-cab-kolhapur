@@ -199,7 +199,7 @@ export default function BookingPage() {
       {/* Focused Workspace Header */}
       <section className="border-b border-[#E9E3EF] bg-[#FAF7FC] py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <span className="font-display text-xs font-normal uppercase tracking-[0.2em] text-[#F59E0B]">
+          <span className="font-display text-sm font-normal uppercase tracking-[0.12em] text-[#F59E0B]">
             Trip Request
           </span>
           <h1 className="mt-2 font-display text-3xl font-normal text-[#3B0764] sm:text-5xl">
@@ -265,7 +265,7 @@ export default function BookingPage() {
                 {/* Group 01: Passenger Contact */}
                 <div>
                   <div className="flex items-center gap-2.5">
-                    <span className="font-display text-xs uppercase tracking-[0.18em] text-[#F59E0B]">
+                    <span className="font-display text-sm uppercase tracking-[0.1em] text-[#F59E0B]">
                       01
                     </span>
                     <h2 className="font-display text-lg font-normal text-[#3B0764]">
@@ -326,7 +326,7 @@ export default function BookingPage() {
                 {/* Group 02: Route & Schedule */}
                 <div className="border-t border-[#E9E3EF] pt-6">
                   <div className="flex items-center gap-2.5">
-                    <span className="font-display text-xs uppercase tracking-[0.18em] text-[#F59E0B]">
+                    <span className="font-display text-sm uppercase tracking-[0.1em] text-[#F59E0B]">
                       02
                     </span>
                     <h2 className="font-display text-lg font-normal text-[#3B0764]">
@@ -434,7 +434,7 @@ export default function BookingPage() {
                 {/* Group 03: Trip Preferences */}
                 <div className="border-t border-[#E9E3EF] pt-6">
                   <div className="flex items-center gap-2.5">
-                    <span className="font-display text-xs uppercase tracking-[0.18em] text-[#F59E0B]">
+                    <span className="font-display text-sm uppercase tracking-[0.1em] text-[#F59E0B]">
                       03
                     </span>
                     <h2 className="font-display text-lg font-normal text-[#3B0764]">
@@ -555,31 +555,31 @@ export default function BookingPage() {
                 </h2>
                 <dl className="mt-4 divide-y divide-[#E9E3EF] text-sm">
                   <div className="flex items-start justify-between gap-4 py-2.5">
-                    <dt className="text-xs uppercase tracking-wider text-[#4D4557]">Trip Type</dt>
+                    <dt className="text-xs uppercase tracking-[0.06em] text-[#4D4557]">Trip Type</dt>
                     <dd className="text-right text-[#211A2B]">
                       {selectedTripType || 'Select a service'}
                     </dd>
                   </div>
                   <div className="flex items-start justify-between gap-4 py-2.5">
-                    <dt className="text-xs uppercase tracking-wider text-[#4D4557]">Pickup</dt>
+                    <dt className="text-xs uppercase tracking-[0.06em] text-[#4D4557]">Pickup</dt>
                     <dd className="max-w-[60%] break-words text-right text-[#211A2B]">
                       {form.pickupLocation.trim() || 'Not specified yet'}
                     </dd>
                   </div>
                   <div className="flex items-start justify-between gap-4 py-2.5">
-                    <dt className="text-xs uppercase tracking-wider text-[#4D4557]">Drop</dt>
+                    <dt className="text-xs uppercase tracking-[0.06em] text-[#4D4557]">Drop</dt>
                     <dd className="max-w-[60%] break-words text-right text-[#211A2B]">
                       {form.destination.trim() || 'Not specified yet'}
                     </dd>
                   </div>
                   <div className="flex items-start justify-between gap-4 py-2.5">
-                    <dt className="text-xs uppercase tracking-wider text-[#4D4557]">Travel Date</dt>
+                    <dt className="text-xs uppercase tracking-[0.06em] text-[#4D4557]">Travel Date</dt>
                     <dd className="text-right text-[#211A2B]">
                       {form.travelDate || 'Not selected yet'}
                     </dd>
                   </div>
                   <div className="flex items-start justify-between gap-4 py-2.5">
-                    <dt className="text-xs uppercase tracking-wider text-[#4D4557]">Passengers</dt>
+                    <dt className="text-xs uppercase tracking-[0.06em] text-[#4D4557]">Passengers</dt>
                     <dd className="text-right text-[#211A2B]">
                       {form.passengers
                         ? `${form.passengers} passenger${String(form.passengers) === '1' ? '' : 's'}`

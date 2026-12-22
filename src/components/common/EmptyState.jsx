@@ -16,7 +16,7 @@ export default function EmptyState({
       </div>
       <h3 className="font-display text-base font-semibold text-[#211A2B]">{title}</h3>
       {description && (
-        <p className="mt-1.5 max-w-md text-sm leading-relaxed text-[#716B78]">{description}</p>
+        <p className="mt-1.5 max-w-md text-sm leading-relaxed text-[#4D4557]">{description}</p>
       )}
       {action && <div className="mt-5">{action}</div>}
     </div>

@@ -56,7 +56,7 @@ export default function PublicLayout() {
   const hasWhatsApp = Boolean(whatsappHref);
 
   const linkClass = ({ isActive }) =>
-    `relative py-1.5 text-sm font-normal tracking-tight transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:transition-transform after:duration-200 ${
+    `relative py-1.5 text-base font-normal tracking-[0.015em] transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:transition-transform after:duration-200 ${
       isActive
         ? 'text-[#3B0764] after:scale-x-100 after:bg-[#F59E0B]'
         : 'text-[#211A2B] hover:text-[#3B0764] after:scale-x-0 after:bg-[#F59E0B] hover:after:scale-x-100'
@@ -92,7 +92,7 @@ export default function PublicLayout() {
           <div className="hidden items-center gap-2.5 md:flex">
             <a
               href={companySettings.primaryPhoneHref}
-              className="inline-flex items-center gap-2 rounded-xl border border-transparent px-3 py-2 text-sm font-normal text-[#3B0764] hover:border-[#E9E3EF] hover:bg-[#FAF7FC] transition-all"
+              className="inline-flex items-center gap-2 rounded-xl border border-transparent px-3 py-2 text-[15px] font-normal text-[#3B0764] hover:border-[#E9E3EF] hover:bg-[#FAF7FC] transition-all"
             >
               <Phone className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
               <span>{companySettings.primaryPhone}</span>
@@ -103,7 +103,7 @@ export default function PublicLayout() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Chat on WhatsApp"
-                className="inline-flex items-center gap-2 rounded-xl border border-[#E9E3EF] bg-white px-3 py-2 text-sm font-normal text-[#3B0764] hover:border-emerald-300 hover:bg-emerald-50/60 transition-all"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#E9E3EF] bg-white px-3 py-2 text-[15px] font-normal text-[#3B0764] hover:border-emerald-300 hover:bg-emerald-50/60 transition-all"
               >
                 <MessageCircle className="h-4 w-4 text-emerald-600" aria-hidden="true" />
                 <span>WhatsApp</span>
@@ -140,7 +140,7 @@ export default function PublicLayout() {
                 end={item.to === '/'}
                 onClick={() => setMobileMenuOpen(false)}
                 className={({ isActive }) =>
-                  `rounded-xl px-3.5 py-2.5 text-sm font-normal transition-colors ${
+                  `rounded-xl px-3.5 py-2.5 text-base font-normal tracking-[0.01em] transition-colors ${
                     isActive
                       ? 'bg-[#FAF7FC] text-[#3B0764]'
                       : 'text-[#211A2B] hover:bg-[#FAF7FC]/70 hover:text-[#3B0764]'
@@ -200,11 +200,11 @@ export default function PublicLayout() {
             <p className="mt-5 font-display text-xl text-[#FFF4D6]">
               &ldquo;{companySettings.tagline}&rdquo;
             </p>
-            <p className="mt-2 max-w-sm text-sm leading-relaxed text-purple-100/80">
+            <p className="mt-2 max-w-sm text-sm leading-relaxed text-purple-100/90">
               {companySettings.category} for {companySettings.businessType} in{' '}
               {companySettings.location}.
             </p>
-            <p className="mt-2 font-display text-xs uppercase tracking-wider text-[#F59E0B]">
+            <p className="mt-2 font-display text-sm tracking-[0.04em] text-[#F59E0B]">
               {companySettings.serviceCoverage} &middot; {companySettings.operatingHours}
             </p>
             <div className="mt-6">
@@ -216,10 +216,10 @@ export default function PublicLayout() {
           </div>
 
           <div className="md:col-span-3">
-            <h3 className="font-display text-xs font-normal uppercase tracking-widest text-[#F59E0B]">
+            <h3 className="font-display text-sm font-normal uppercase tracking-[0.1em] text-[#F59E0B]">
               Explore
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-purple-100/90">
+            <ul className="mt-4 space-y-2.5 text-base text-purple-100/95">
               {NAV_LINKS.map((item) => (
                 <li key={item.to}>
                   <Link to={item.to} className="hover:text-[#F59E0B] transition-colors">
@@ -231,10 +231,10 @@ export default function PublicLayout() {
           </div>
 
           <div className="md:col-span-4">
-            <h3 className="font-display text-xs font-normal uppercase tracking-widest text-[#F59E0B]">
+            <h3 className="font-display text-sm font-normal uppercase tracking-[0.1em] text-[#F59E0B]">
               Direct Contact
             </h3>
-            <ul className="mt-4 space-y-3.5 text-sm text-purple-100/90">
+            <ul className="mt-4 space-y-3.5 text-[15px] text-purple-100/95">
               <li className="flex items-start gap-2.5">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#F59E0B]" aria-hidden="true" />
                 <div className="flex flex-col gap-1">
@@ -278,11 +278,11 @@ export default function PublicLayout() {
         </div>
 
         <div className="border-t border-white/10 bg-[#24033F]">
-          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-purple-200/80 sm:flex-row sm:px-6 lg:px-8">
+          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-sm text-purple-100/85 sm:flex-row sm:px-6 lg:px-8">
             <p>
               &copy; {CURRENT_YEAR} {companySettings.name}. All rights reserved.
             </p>
-            <p className="text-purple-200/70">{companySettings.serviceCoverage}</p>
+            <p className="text-purple-100/80">{companySettings.serviceCoverage}</p>
           </div>
         </div>
       </footer>
@@ -295,7 +295,7 @@ export default function PublicLayout() {
       >
         <a
           href={companySettings.primaryPhoneHref}
-          className="flex min-h-[48px] items-center justify-center gap-1.5 px-1 py-3 text-xs font-normal text-[#3B0764] hover:bg-[#FAF7FC] sm:text-sm transition-colors"
+          className="flex min-h-[48px] items-center justify-center gap-1.5 px-1 py-3 text-sm font-normal text-[#3B0764] hover:bg-[#FAF7FC] transition-colors"
         >
           <Phone className="h-4 w-4 shrink-0 text-[#F59E0B]" aria-hidden="true" />
           <span className="truncate">Call Now</span>
@@ -306,7 +306,7 @@ export default function PublicLayout() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat on WhatsApp"
-            className="flex min-h-[48px] items-center justify-center gap-1.5 border-l border-[#E9E3EF] px-1 py-3 text-xs font-normal text-[#3B0764] hover:bg-[#FAF7FC] sm:text-sm transition-colors"
+            className="flex min-h-[48px] items-center justify-center gap-1.5 border-l border-[#E9E3EF] px-1 py-3 text-sm font-normal text-[#3B0764] hover:bg-[#FAF7FC] transition-colors"
           >
             <MessageCircle className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
             <span className="truncate">WhatsApp</span>
@@ -314,7 +314,7 @@ export default function PublicLayout() {
         )}
         <Link
           to="/book"
-          className="flex min-h-[48px] items-center justify-center gap-1.5 bg-[#F59E0B] px-1 py-3 text-xs font-normal text-white hover:bg-[#D97706] sm:text-sm transition-colors"
+          className="flex min-h-[48px] items-center justify-center gap-1.5 bg-[#F59E0B] px-1 py-3 text-sm font-normal text-white hover:bg-[#D97706] transition-colors"
         >
           <CalendarCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span className="truncate">Book a Cab</span>

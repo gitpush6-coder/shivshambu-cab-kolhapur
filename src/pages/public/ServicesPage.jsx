@@ -109,7 +109,7 @@ export default function ServicesPage({ services = [] }) {
                       />
                     </div>
                     <div className="flex flex-1 flex-col p-6">
-                      <span className="font-display text-xs uppercase tracking-[0.18em] text-[#F59E0B]">
+                      <span className="font-display text-sm uppercase tracking-[0.1em] text-[#F59E0B]">
                         {numberLabel}
                       </span>
                       <div className="mt-2.5 flex items-start gap-3">

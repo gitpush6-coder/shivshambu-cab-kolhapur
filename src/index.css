@@ -10,7 +10,7 @@
   --color-surface-lavender: #F4ECFA;
   --color-surface-pale: #FAF7FC;
   --color-text-dark: #211A2B;
-  --color-text-muted: #716B78;
+  --color-text-muted: #4D4557;
   --color-border-soft: #E9E3EF;
 
   --font-display: "Gilda Display", ui-serif, Georgia, serif;
@@ -27,6 +27,7 @@
     color: #211A2B;
     background-color: #FFFFFF;
     scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
   }
 
   h1, h2, h3, h4, h5, h6 {

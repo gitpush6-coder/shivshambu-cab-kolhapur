@@ -19,12 +19,12 @@ export default function SmartImage({
   if (!src || status === 'error') {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-[#FAF7FC] text-[#716B78] ${containerClassName} ${className}`}
+        className={`flex flex-col items-center justify-center bg-[#FAF7FC] text-[#4D4557] ${containerClassName} ${className}`}
         role="img"
         aria-label={alt || fallbackText}
       >
         <FallbackIcon className="mb-1.5 h-8 w-8 text-[#3B0764]/50" />
-        <span className="text-xs font-medium">{fallbackText}</span>
+        <span className="text-sm font-normal">{fallbackText}</span>
       </div>
     );
   }
