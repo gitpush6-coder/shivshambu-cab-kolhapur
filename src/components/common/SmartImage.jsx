@@ -14,9 +14,12 @@ export default function SmartImage({
   fallbackText = 'Image unavailable',
   priority = false,
 }) {
-  const [status, setStatus] = useState(src ? 'loading' : 'error');
+  const [loadedSrc, setLoadedSrc] = useState('');
+  const [errorSrc, setErrorSrc] = useState('');
 
-  if (!src || status === 'error') {
+  const status = !src || errorSrc === src ? 'error' : loadedSrc === src ? 'loaded' : 'loading';
+
+  if (status === 'error') {
     return (
       <div
         className={`flex flex-col items-center justify-center bg-[#FAF7FC] text-[#292929] ${containerClassName} ${className}`}
@@ -35,13 +38,14 @@ export default function SmartImage({
         <div className="absolute inset-0 animate-pulse bg-[#E9E3EF]" aria-hidden="true" />
       )}
       <img
+        key={src}
         src={src}
         alt={alt}
         loading={priority ? 'eager' : 'lazy'}
         fetchPriority={priority ? 'high' : 'auto'}
         decoding="async"
-        onLoad={() => setStatus('loaded')}
-        onError={() => setStatus('error')}
+        onLoad={() => setLoadedSrc(src)}
+        onError={() => setErrorSrc(src)}
         className={`h-full w-full object-cover transition-opacity duration-300 ${
           status === 'loaded' ? 'opacity-100' : 'opacity-0'
         } ${className}`}

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { AlertCircle, Car, Users, Snowflake, Fuel, Phone, ArrowRight } from 'lucide-react';
+import { AlertCircle, Car, Users, Snowflake, Fuel, ArrowRight } from 'lucide-react';
+import phoneCallIcon from '../../assets/icons/phone-call.png';
 import EmptyState from '../../components/common/EmptyState';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import Button from '../../components/common/Button';
@@ -234,7 +235,7 @@ export default function VehiclesPage({ vehicles = [] }) {
                 <div className="flex flex-wrap justify-center gap-3">
                   <Button to="/book">Book a Cab</Button>
                   <Button href={companySettings.primaryPhoneHref} variant="outline">
-                    <Phone className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
+                    <img src={phoneCallIcon} alt="Call phone" className="h-4 w-4 object-contain" />
                     {companySettings.primaryPhone}
                   </Button>
                 </div>

@@ -1,14 +1,13 @@
 import {
-  Phone,
-  Mail,
   ArrowRight,
   Car,
-  Users,
-  PhoneCall,
-  MessageCircle,
 } from 'lucide-react';
+import phoneCallIcon from '../../assets/icons/phone-call.png';
+import whatsappIcon from '../../assets/icons/whatsapp.png';
+import emailMailIcon from '../../assets/icons/email-mail.png';
 import CinematicScrollHero from '../../components/hero/CinematicScrollHero';
 import Button from '../../components/common/Button';
+import LoadingSpinner from '../../components/common/LoadingSpinner';
 import SmartImage from '../../components/common/SmartImage';
 import Reveal from '../../components/common/Reveal';
 import { useSiteData } from '../../context/SiteDataContext';
@@ -20,6 +19,7 @@ import taxiCarIcon from '../../assets/icons/taxi-car.png';
 import locationRouteIcon from '../../assets/icons/location-route.png';
 import bookingCalendarIcon from '../../assets/icons/booking-calendar.png';
 import safetyShieldIcon from '../../assets/icons/safety-shield.png';
+import customerSupportIcon from '../../assets/icons/customer-support.png';
 
 function safeHttpsOrLocal(url, fallback) {
   if (typeof url === 'string') {
@@ -42,7 +42,8 @@ const BOOKING_STEPS = [
     title: 'Direct Owner Coordination',
     description:
       'Our travel desk reviews your request and contacts you directly to discuss route and vehicle availability.',
-    icon: PhoneCall,
+    iconSrc: customerSupportIcon,
+    iconAlt: 'Direct owner coordination support',
   },
   {
     step: '03',
@@ -54,9 +55,21 @@ const BOOKING_STEPS = [
 ];
 
 export default function HomePage({ vehicles = [] }) {
-  const { companySettings, websiteContent, vehicles: contextVehicles } = useSiteData();
+  const {
+    companySettings,
+    websiteContent,
+    vehicles: contextVehicles,
+    loading,
+  } = useSiteData();
+  const isFleetLoading = loading && vehicles.length === 0 && contextVehicles.length === 0;
   const fleetList =
-    vehicles.length > 0 ? vehicles : contextVehicles.length > 0 ? contextVehicles : FLEET_MODELS;
+    vehicles.length > 0
+      ? vehicles
+      : contextVehicles.length > 0
+        ? contextVehicles
+        : isFleetLoading
+          ? []
+          : FLEET_MODELS;
 
   const pickText = (val, fallback) =>
     typeof val === 'string' && val.trim() ? val.trim() : fallback;
@@ -98,7 +111,7 @@ export default function HomePage({ vehicles = [] }) {
     },
     {
       title: 'Multiple Vehicle Options',
-      description: `Choose from ${fleetList.length} verified vehicle models spanning hatchbacks, sedans, MPVs, and group travellers.`,
+      description: `Choose from ${fleetList.length > 0 ? fleetList.length : FLEET_MODELS.length} verified vehicle models spanning hatchbacks, sedans, MPVs, and group travellers.`,
       iconSrc: taxiCarIcon,
     },
     {
@@ -110,7 +123,8 @@ export default function HomePage({ vehicles = [] }) {
     {
       title: 'Direct Owner Contact',
       description: `Speak directly with business owners ${companySettings.primaryOwner} and ${companySettings.secondaryOwner}.`,
-      icon: Users,
+      iconSrc: customerSupportIcon,
+      iconAlt: 'Direct owner customer support',
     },
   ];
 
@@ -135,7 +149,7 @@ export default function HomePage({ vehicles = [] }) {
                 Explore Our Fleet
               </h2>
               <p className="mt-2 max-w-2xl text-sm text-[#292929]">
-                {fleetList.length} vehicle models available for travel from Kolhapur to all
+                {fleetList.length > 0 ? fleetList.length : FLEET_MODELS.length} vehicle models available for travel from Kolhapur to all
                 Maharashtra. Representative model imagery is shown for reference; seating capacity
                 is as per vehicle model.
               </p>
@@ -147,6 +161,9 @@ export default function HomePage({ vehicles = [] }) {
           </div>
         </Reveal>
 
+        {isFleetLoading ? (
+          <LoadingSpinner className="py-12" />
+        ) : (
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {fleetList.map((vehicle, idx) => {
             const vehicleImage = resolveVehicleImage(vehicle);
@@ -194,6 +211,7 @@ export default function HomePage({ vehicles = [] }) {
             );
           })}
         </div>
+        )}
         </div>
       </section>
 
@@ -296,7 +314,11 @@ export default function HomePage({ vehicles = [] }) {
                 size="lg"
                 className="border-white/30 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20"
               >
-                <Phone className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
+                <img
+                  src={phoneCallIcon}
+                  alt="Call phone"
+                  className="h-4 w-4 object-contain brightness-0 invert"
+                />
                 {companySettings.primaryPhone}
               </Button>
               {whatsappHref && (
@@ -309,7 +331,11 @@ export default function HomePage({ vehicles = [] }) {
                   aria-label="Chat on WhatsApp"
                   className="border-white/30 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20"
                 >
-                  <MessageCircle className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+                  <img
+                    src={whatsappIcon}
+                    alt="WhatsApp"
+                    className="h-4 w-4 object-contain brightness-0 invert"
+                  />
                   WhatsApp
                 </Button>
               )}
@@ -341,8 +367,8 @@ export default function HomePage({ vehicles = [] }) {
                     {item.iconSrc ? (
                       <img
                         src={item.iconSrc}
-                        alt=""
-                        aria-hidden="true"
+                        alt={item.iconAlt || ''}
+                        aria-hidden={item.iconAlt ? undefined : 'true'}
                         className="h-6 w-6 object-contain"
                       />
                     ) : (
@@ -400,8 +426,8 @@ export default function HomePage({ vehicles = [] }) {
                       {item.iconSrc ? (
                         <img
                           src={item.iconSrc}
-                          alt=""
-                          aria-hidden="true"
+                          alt={item.iconAlt || ''}
+                          aria-hidden={item.iconAlt ? undefined : 'true'}
                           className="h-5 w-5 object-contain"
                         />
                       ) : (
@@ -436,7 +462,7 @@ export default function HomePage({ vehicles = [] }) {
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Button>
                 <Button href={companySettings.primaryPhoneHref} variant="outline" size="lg">
-                  <Phone className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
+                  <img src={phoneCallIcon} alt="Call phone" className="h-4 w-4 object-contain" />
                   {companySettings.primaryPhone}
                 </Button>
                 {whatsappHref && (
@@ -448,7 +474,7 @@ export default function HomePage({ vehicles = [] }) {
                     size="lg"
                     aria-label="Chat on WhatsApp"
                   >
-                    <MessageCircle className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+                    <img src={whatsappIcon} alt="WhatsApp" className="h-4 w-4 object-contain" />
                     WhatsApp
                   </Button>
                 )}
@@ -501,14 +527,22 @@ export default function HomePage({ vehicles = [] }) {
                     href={companySettings.primaryPhoneHref}
                     className="flex items-center gap-2 font-normal text-white hover:text-[#F59E0B]"
                   >
-                    <Phone className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
+                    <img
+                      src={phoneCallIcon}
+                      alt="Call phone"
+                      className="h-4 w-4 object-contain brightness-0 invert"
+                    />
                     {companySettings.primaryPhone}
                   </a>
                   <a
                     href={companySettings.emailHref}
                     className="flex items-center gap-2 break-all text-xs text-purple-100 hover:text-white"
                   >
-                    <Mail className="h-4 w-4 shrink-0 text-[#F59E0B]" aria-hidden="true" />
+                    <img
+                      src={emailMailIcon}
+                      alt="Email"
+                      className="h-4 w-4 shrink-0 object-contain brightness-0 invert"
+                    />
                     {companySettings.email}
                   </a>
                 </div>
@@ -526,14 +560,22 @@ export default function HomePage({ vehicles = [] }) {
                     href={companySettings.secondaryPhoneHref}
                     className="flex items-center gap-2 font-normal text-white hover:text-[#F59E0B]"
                   >
-                    <Phone className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
+                    <img
+                      src={phoneCallIcon}
+                      alt="Call phone"
+                      className="h-4 w-4 object-contain brightness-0 invert"
+                    />
                     {companySettings.secondaryPhone}
                   </a>
                   <a
                     href={companySettings.secondaryEmailHref}
                     className="flex items-center gap-2 break-all text-xs text-purple-100 hover:text-white"
                   >
-                    <Mail className="h-4 w-4 shrink-0 text-[#F59E0B]" aria-hidden="true" />
+                    <img
+                      src={emailMailIcon}
+                      alt="Email"
+                      className="h-4 w-4 shrink-0 object-contain brightness-0 invert"
+                    />
                     {companySettings.secondaryEmail}
                   </a>
                 </div>

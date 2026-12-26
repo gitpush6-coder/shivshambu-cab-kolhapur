@@ -1,16 +1,10 @@
-import { ArrowRight, ChevronDown, MapPin } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import Button from '../common/Button';
 import HeroTripPanel from './HeroTripPanel';
 import { useScrollVideoScrub } from '../../hooks/useScrollVideoScrub';
 import { useSiteData } from '../../context/SiteDataContext';
 
 const POSTER_URL = '/assets/images/hero-video-poster.jpg';
-
-const CHAPTERS = [
-  { num: '01', label: 'Plan Your Ride' },
-  { num: '02', label: 'The Journey Begins' },
-  { num: '03', label: 'Across Maharashtra' },
-];
 
 export default function CinematicScrollHero() {
   const { companySettings } = useSiteData();
@@ -20,7 +14,6 @@ export default function CinematicScrollHero() {
     videoRef,
     videoSrc,
     hasVideoError,
-    activeChapter,
     prefersReducedMotion,
     handleVideoError,
   } = useScrollVideoScrub();
@@ -47,18 +40,13 @@ export default function CinematicScrollHero() {
             aria-hidden="true"
           />
 
-          <div className="relative mx-auto flex min-h-[82vh] max-w-7xl flex-col justify-center px-4 pb-14 pt-12 sm:px-6 lg:px-8">
+          <div className="relative mx-auto flex min-h-[82vh] max-w-7xl flex-col justify-center px-4 pb-16 pt-10 sm:px-6 sm:py-14 lg:px-8">
             <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/25 px-3.5 py-1.5 font-display text-xs font-normal uppercase tracking-[0.12em] text-white backdrop-blur-sm">
-                <MapPin className="h-3.5 w-3.5 text-[#F59E0B]" aria-hidden="true" />
-                {companySettings.location}
-              </span>
-
-              <h1 className="mt-4 font-display text-[clamp(2rem,4.8vw,3.75rem)] font-normal leading-[1.08] tracking-[-0.02em] text-white">
+              <h1 className="font-display text-[clamp(2rem,4.8vw,3.75rem)] font-normal leading-[1.08] tracking-[-0.02em] text-white">
                 Where would you like to go?
               </h1>
 
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-purple-100/95 sm:text-base">
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/95 sm:text-base">
                 Book your ride with {companySettings.name}.
               </p>
             </div>
@@ -69,8 +57,6 @@ export default function CinematicScrollHero() {
       </section>
     );
   }
-
-  const chapter = CHAPTERS[activeChapter] || CHAPTERS[0];
 
   return (
     <section
@@ -116,7 +102,7 @@ export default function CinematicScrollHero() {
 
         {/* Cinematic Deep Purple Directional Scrim */}
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#24033F]/85 via-[#3B0764]/45 to-[#24033F]/20"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#24033F]/90 via-[#3B0764]/65 to-[#24033F]/30 sm:from-[#24033F]/85 sm:via-[#3B0764]/50 sm:to-[#24033F]/20"
           aria-hidden="true"
         />
         <div
@@ -133,7 +119,7 @@ export default function CinematicScrollHero() {
 
         {/* Slide 1: New Booking Banner (Visible immediately on homepage load) */}
         <div
-          className="absolute inset-0 z-20 mx-auto flex max-w-7xl items-center overflow-y-auto px-4 pb-20 pt-4 sm:px-6 sm:pb-16 sm:pt-10 lg:px-8 will-change-[transform,opacity]"
+          className="absolute inset-0 z-20 mx-auto flex max-w-7xl items-center overflow-y-auto px-4 pb-20 pt-6 sm:px-6 sm:pb-16 sm:pt-10 lg:px-8 will-change-[transform,opacity]"
           style={{
             opacity: 'var(--s1-opacity)',
             transform: 'translate3d(0, var(--s1-y), 0)',
@@ -141,17 +127,12 @@ export default function CinematicScrollHero() {
           }}
         >
           <div className="my-auto w-full">
-            <div className="mb-3.5 max-w-2xl sm:mb-6">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/25 px-3 py-1 font-display text-xs font-normal uppercase tracking-[0.12em] text-white backdrop-blur-sm sm:px-3.5 sm:py-1.5">
-                <MapPin className="h-3.5 w-3.5 text-[#F59E0B]" aria-hidden="true" />
-                {companySettings.location}
-              </span>
-
-              <h1 className="mt-3 font-display text-[clamp(1.85rem,4.8vw,3.75rem)] font-normal leading-[1.08] tracking-[-0.02em] text-white drop-shadow-[0_6px_28px_rgba(36,3,63,0.55)] sm:mt-4">
+            <div className="mb-4 max-w-2xl sm:mb-6">
+              <h1 className="font-display text-[clamp(1.85rem,4.8vw,3.75rem)] font-normal leading-[1.08] tracking-[-0.02em] text-white drop-shadow-[0_6px_28px_rgba(36,3,63,0.55)]">
                 Where would you like to go?
               </h1>
 
-              <p className="mt-1.5 text-sm leading-relaxed text-purple-100/95 sm:mt-2.5 sm:text-base">
+              <p className="mt-2 text-sm leading-relaxed text-white/95 sm:mt-3 sm:text-base">
                 Book your ride with {companySettings.name}.
               </p>
             </div>
@@ -162,7 +143,7 @@ export default function CinematicScrollHero() {
 
         {/* Slide 2: Preserved "Your Trusted Travel Partner" Scene */}
         <div
-          className="absolute inset-0 z-10 mx-auto flex max-w-7xl items-center px-4 pb-16 pt-12 sm:px-6 lg:px-8 will-change-[transform,opacity]"
+          className="absolute inset-0 z-10 mx-auto flex max-w-7xl items-center px-4 pb-20 pt-8 sm:px-6 sm:py-12 lg:px-8 will-change-[transform,opacity]"
           style={{
             opacity: 'var(--s2-opacity)',
             transform: 'translate3d(0, var(--s2-y), 0)',
@@ -170,23 +151,18 @@ export default function CinematicScrollHero() {
           }}
         >
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/25 px-3.5 py-1.5 font-display text-[11px] font-normal uppercase tracking-[0.2em] text-white backdrop-blur-sm">
-              <MapPin className="h-3.5 w-3.5 text-[#F59E0B]" aria-hidden="true" />
-              {companySettings.location}
-            </span>
-
-            <h2 className="mt-5 font-display text-[clamp(2.5rem,5.6vw,4.85rem)] font-normal leading-[1.04] tracking-[-0.02em] text-white drop-shadow-[0_6px_28px_rgba(36,3,63,0.55)]">
+            <h2 className="font-display text-[clamp(2.25rem,5.4vw,4.5rem)] font-normal leading-[1.06] tracking-[-0.02em] text-white drop-shadow-[0_6px_28px_rgba(36,3,63,0.55)]">
               Your Trusted
               <br />
               <span className="text-[#F59E0B]">Travel Partner</span>
             </h2>
 
-            <p className="mt-4 max-w-lg text-sm leading-relaxed text-purple-100/95 sm:text-base">
+            <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/95 sm:text-base">
               {companySettings.name} &middot; {companySettings.category} &middot;{' '}
               {companySettings.serviceCoverage} &middot; {companySettings.operatingHours}.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3.5">
+            <div className="mt-6 flex flex-wrap items-center gap-3.5 sm:mt-7">
               <Button to="/book" size="lg" className="shadow-lg shadow-[#F59E0B]/25">
                 Book Your Ride
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -206,23 +182,20 @@ export default function CinematicScrollHero() {
 
         {/* Slide 3: Preserved "Every road from Kolhapur, coordinated personally." Scene */}
         <div
-          className="pointer-events-none absolute inset-0 z-10 mx-auto flex max-w-7xl items-center px-4 pt-12 sm:px-6 lg:px-8 will-change-[transform,opacity]"
+          className="pointer-events-none absolute inset-0 z-10 mx-auto flex max-w-7xl items-center px-4 pb-20 pt-8 sm:px-6 sm:py-12 lg:px-8 will-change-[transform,opacity]"
           style={{
             opacity: 'var(--s3-opacity)',
             transform: 'translate3d(0, var(--s3-y), 0)',
           }}
         >
-          <div className="max-w-xl">
-            <span className="inline-block rounded-full border border-white/25 bg-[#24033F]/80 px-3.5 py-1 font-display text-xs font-normal uppercase tracking-[0.12em] text-[#F59E0B] backdrop-blur-sm">
-              {companySettings.serviceCoverage}
-            </span>
-            <h2 className="mt-4 font-display text-3xl font-normal leading-tight text-white drop-shadow-md sm:text-5xl">
+          <div className="max-w-2xl">
+            <h2 className="font-display text-[clamp(2rem,4.6vw,3.5rem)] font-normal leading-[1.1] tracking-[-0.02em] text-white drop-shadow-md">
               Every road from Kolhapur,{' '}
               <span className="font-display text-[#F59E0B]">
                 coordinated personally.
               </span>
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-purple-100/95 sm:text-base">
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/95 sm:text-base">
               Available {companySettings.operatingHours} with direct owner coordination and a
               multi-vehicle fleet suited for individual, family, and group travel.
             </p>
@@ -238,17 +211,6 @@ export default function CinematicScrollHero() {
             Scroll to explore
           </p>
           <ChevronDown className="mt-1 h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
-        </div>
-
-        {/* Subtle Chapter Progress Pill */}
-        <div
-          className="pointer-events-none absolute bottom-5 right-4 z-20 hidden items-center gap-2.5 rounded-full border border-white/20 bg-[#24033F]/75 px-3.5 py-1.5 font-display text-xs text-white/95 backdrop-blur-sm sm:inline-flex lg:right-8"
-          aria-hidden="true"
-        >
-          <span className="text-[#F59E0B]">{chapter.num}</span>
-          <span className="text-white/45">/</span>
-          <span>03</span>
-          <span className="text-white/80">{chapter.label}</span>
         </div>
       </div>
     </section>

@@ -59,7 +59,7 @@ export function SiteDataProvider({ children }) {
   }));
   const [websiteContent, setWebsiteContent] = useState(null);
   const [services, setServices] = useState([]);
-  const [vehicles, setVehicles] = useState(FLEET_MODELS);
+  const [vehicles, setVehicles] = useState(() => (isFirebaseConfigured ? [] : FLEET_MODELS));
   const [loading, setLoading] = useState(isFirebaseConfigured);
   const [error, setError] = useState('');
 
@@ -83,6 +83,7 @@ export function SiteDataProvider({ children }) {
       );
     } catch (err) {
       if (isCancelled()) return;
+      setVehicles((prev) => (prev.length > 0 ? prev : FLEET_MODELS));
       setError(err?.message || 'Unable to load latest site data. Showing baseline information.');
     } finally {
       if (!isCancelled()) {

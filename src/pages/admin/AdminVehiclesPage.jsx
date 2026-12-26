@@ -12,6 +12,7 @@ import {
   RefreshCw,
   Snowflake,
   Trash2,
+  Upload,
   Users,
   X,
 } from 'lucide-react';
@@ -22,6 +23,7 @@ import {
   toggleVehicleStatus,
   updateVehicle,
 } from '../../services/adminVehiclesService';
+import { compressVehicleImageToDataUrl } from '../../utils/imageCompression';
 import { resolveVehicleImage } from '../../utils/vehicleImages';
 import Button from '../../components/common/Button';
 import EmptyState from '../../components/common/EmptyState';
@@ -72,8 +74,17 @@ export default function AdminVehiclesPage() {
     luggageCapacity: '',
     notes: '',
     imageUrl: '',
+    imageDataUrl: '',
     isActive: true,
     sortOrder: '1',
+  });
+  const [uploadInfo, setUploadInfo] = useState({
+    compressing: false,
+    fileName: '',
+    width: 0,
+    height: 0,
+    byteSize: 0,
+    error: '',
   });
   const [formError, setFormError] = useState('');
   const [saving, setSaving] = useState(false);
@@ -112,6 +123,17 @@ export default function AdminVehiclesPage() {
     };
   }, [vehicles]);
 
+  const resetUploadInfo = () => {
+    setUploadInfo({
+      compressing: false,
+      fileName: '',
+      width: 0,
+      height: 0,
+      byteSize: 0,
+      error: '',
+    });
+  };
+
   const openAddModal = () => {
     setEditingVehicle(null);
     setForm({
@@ -122,15 +144,18 @@ export default function AdminVehiclesPage() {
       luggageCapacity: '',
       notes: '',
       imageUrl: '',
+      imageDataUrl: '',
       isActive: true,
       sortOrder: String(getNextSortOrder(vehicles)),
     });
+    resetUploadInfo();
     setFormError('');
     setModalOpen(true);
   };
 
   const openEditModal = (vehicle) => {
     setEditingVehicle(vehicle);
+    const existingDataUrl = String(vehicle.imageDataUrl || '');
     setForm({
       name: String(vehicle.name || ''),
       category: String(vehicle.category || ''),
@@ -139,18 +164,78 @@ export default function AdminVehiclesPage() {
       luggageCapacity: String(vehicle.luggageCapacity || ''),
       notes: String(vehicle.notes || ''),
       imageUrl: String(vehicle.imageUrl || ''),
+      imageDataUrl: existingDataUrl,
       isActive: vehicle.isActive === true,
       sortOrder: String(vehicle.sortOrder ?? 0),
     });
+    if (existingDataUrl) {
+      const commaIdx = existingDataUrl.indexOf(',');
+      const b64 = commaIdx !== -1 ? existingDataUrl.slice(commaIdx + 1) : '';
+      const approxBytes = b64 ? Math.floor((b64.length * 3) / 4) : 0;
+      setUploadInfo({
+        compressing: false,
+        fileName: 'Saved uploaded image',
+        width: 0,
+        height: 0,
+        byteSize: approxBytes,
+        error: '',
+      });
+    } else {
+      resetUploadInfo();
+    }
     setFormError('');
     setModalOpen(true);
   };
 
   const closeModal = () => {
-    if (saving) return;
+    if (saving || uploadInfo.compressing) return;
     setModalOpen(false);
     setEditingVehicle(null);
+    resetUploadInfo();
     setFormError('');
+  };
+
+  const handleImageFileChange = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+
+    setFormError('');
+    setUploadInfo({
+      compressing: true,
+      fileName: file.name,
+      width: 0,
+      height: 0,
+      byteSize: 0,
+      error: '',
+    });
+
+    try {
+      const result = await compressVehicleImageToDataUrl(file);
+      setForm((f) => ({ ...f, imageDataUrl: result.dataUrl }));
+      setUploadInfo({
+        compressing: false,
+        fileName: file.name,
+        width: result.width,
+        height: result.height,
+        byteSize: result.byteSize,
+        error: '',
+      });
+    } catch (err) {
+      setUploadInfo({
+        compressing: false,
+        fileName: file.name,
+        width: 0,
+        height: 0,
+        byteSize: 0,
+        error: err?.message || 'Unable to process the selected image.',
+      });
+    }
+  };
+
+  const handleRemoveUploadedImage = () => {
+    setForm((f) => ({ ...f, imageDataUrl: '' }));
+    resetUploadInfo();
   };
 
   const handleSave = async (e) => {
@@ -197,6 +282,7 @@ export default function AdminVehiclesPage() {
       luggageCapacity,
       notes,
       imageUrl,
+      imageDataUrl: form.imageDataUrl,
       isActive: form.isActive,
       sortOrder: sortOrderNum,
     };
@@ -639,6 +725,74 @@ export default function AdminVehiclesPage() {
                 />
               </div>
 
+              {/* Upload Image From Device */}
+              <div className="rounded-xl border border-[#E9E3EF] bg-[#FAF7FC]/60 p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <label
+                    htmlFor="vehicle-image-upload"
+                    className="block text-xs font-semibold text-[#3B0764]"
+                  >
+                    Upload Image From Device
+                  </label>
+                  {form.imageDataUrl && (
+                    <button
+                      type="button"
+                      onClick={handleRemoveUploadedImage}
+                      disabled={saving || uploadInfo.compressing}
+                      className="cursor-pointer text-xs font-medium text-rose-700 hover:underline disabled:opacity-50"
+                    >
+                      Remove Uploaded Image
+                    </button>
+                  )}
+                </div>
+
+                <div className="mt-2 flex flex-wrap items-center gap-3">
+                  <label
+                    htmlFor="vehicle-image-upload"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#E9E3EF] bg-white px-3.5 py-2 text-xs font-medium text-[#3B0764] transition-colors hover:border-[#3B0764]/50 hover:bg-[#F4ECFA]"
+                  >
+                    <Upload className="h-3.5 w-3.5 text-[#F59E0B]" aria-hidden="true" />
+                    {uploadInfo.compressing ? 'Compressing...' : 'Choose JPG, PNG, or WEBP'}
+                  </label>
+                  <input
+                    id="vehicle-image-upload"
+                    type="file"
+                    accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                    onChange={handleImageFileChange}
+                    disabled={saving || uploadInfo.compressing}
+                    className="sr-only"
+                  />
+                  {uploadInfo.fileName && (
+                    <span className="text-xs text-[#211A2B]">{uploadInfo.fileName}</span>
+                  )}
+                </div>
+
+                <p className="mt-1.5 text-[11px] text-[#716B78]">
+                  Automatically resized (max 800px) and compressed to WebP (~100–150 KB, max 250 KB) in Firestore.
+                </p>
+
+                {uploadInfo.compressing && (
+                  <p className="mt-2 text-xs text-[#3B0764]">Compressing image in browser...</p>
+                )}
+
+                {uploadInfo.error && (
+                  <p role="alert" className="mt-2 flex items-center gap-1.5 text-xs text-rose-700">
+                    <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    {uploadInfo.error}
+                  </p>
+                )}
+
+                {!uploadInfo.compressing && !uploadInfo.error && form.imageDataUrl && (
+                  <p className="mt-2 text-xs text-emerald-800">
+                    Ready:{' '}
+                    {uploadInfo.width && uploadInfo.height
+                      ? `${uploadInfo.width} × ${uploadInfo.height} px • `
+                      : ''}
+                    ~{Math.max(1, Math.round(uploadInfo.byteSize / 1024))} KB
+                  </p>
+                )}
+              </div>
+
               <div>
                 <label htmlFor="vehicle-image" className="mb-1 block text-xs font-semibold text-[#3B0764]">
                   External Image URL (HTTPS, optional)
@@ -651,7 +805,20 @@ export default function AdminVehiclesPage() {
                   placeholder="https://..."
                   className="w-full rounded-xl border border-[#E9E3EF] px-3.5 py-2.5 text-sm text-[#211A2B] focus:border-[#3B0764] focus:outline-none"
                 />
-                {form.imageUrl.trim() ? (
+                {form.imageDataUrl ? (
+                  <div className="mt-2.5 space-y-1.5">
+                    <SmartImage
+                      src={form.imageDataUrl}
+                      alt="Uploaded vehicle preview"
+                      containerClassName="aspect-[16/9] w-full rounded-xl border border-[#E9E3EF]"
+                      fallbackIcon={Car}
+                      fallbackText="Could not load preview"
+                    />
+                    <p className="text-[11px] text-[#716B78]">
+                      Showing uploaded device image (takes priority over External Image URL and local fallback).
+                    </p>
+                  </div>
+                ) : form.imageUrl.trim() ? (
                   <div className="mt-2.5">
                     {previewValidHttps ? (
                       <SmartImage
@@ -717,7 +884,7 @@ export default function AdminVehiclesPage() {
                 <Button type="button" variant="outline" onClick={closeModal} disabled={saving}>
                   Cancel
                 </Button>
-                <Button type="submit" disabled={saving}>
+                <Button type="submit" disabled={saving || uploadInfo.compressing}>
                   {saving ? 'Saving...' : editingVehicle ? 'Save Changes' : 'Add Vehicle'}
                 </Button>
               </div>

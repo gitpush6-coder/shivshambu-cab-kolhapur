@@ -9,6 +9,32 @@ import {
 } from 'firebase/firestore';
 import { db, isFirebaseConfigured } from '../config/firebase';
 
+const DATA_URL_REGEX = /^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/i;
+const MAX_IMAGE_DATA_URL_BYTES = 250 * 1024; // 250 KB
+const MAX_SAFE_FIRESTORE_DOC_BYTES = 900 * 1024; // Conservative ceiling below 1 MiB (1,048,576 bytes)
+
+function utf8ByteLength(value) {
+  const text = String(value ?? '');
+  if (typeof TextEncoder !== 'undefined') {
+    return new TextEncoder().encode(text).length;
+  }
+  return text.length * 3;
+}
+
+function estimateFirestoreDocumentBytes(fields) {
+  // Base document path + timestamp overhead buffer (4 KB)
+  let total = 4096;
+  for (const [key, val] of Object.entries(fields)) {
+    total += utf8ByteLength(key) + 32;
+    if (typeof val === 'string') {
+      total += utf8ByteLength(val) + 1;
+    } else {
+      total += 16;
+    }
+  }
+  return total;
+}
+
 export function validateVehicleInput(data) {
   const name = String(data?.name ?? '').trim();
   const category = String(data?.category ?? '').trim();
@@ -17,6 +43,7 @@ export function validateVehicleInput(data) {
   const luggageCapacity = String(data?.luggageCapacity ?? '').trim();
   const notes = String(data?.notes ?? '').trim();
   const imageUrl = String(data?.imageUrl ?? '').trim();
+  const imageDataUrl = String(data?.imageDataUrl ?? '').trim();
   const isActive = Boolean(data?.isActive);
   const sortOrderNum = Number(data?.sortOrder);
 
@@ -41,11 +68,19 @@ export function validateVehicleInput(data) {
   if (imageUrl && !/^https:\/\/\S+/i.test(imageUrl)) {
     throw new Error('Image URL must be a valid external HTTPS URL.');
   }
+  if (imageDataUrl) {
+    if (!DATA_URL_REGEX.test(imageDataUrl)) {
+      throw new Error('Uploaded image data must be a valid WEBP, JPEG, or PNG Base64 Data URL.');
+    }
+    if (utf8ByteLength(imageDataUrl) > MAX_IMAGE_DATA_URL_BYTES) {
+      throw new Error('Uploaded image exceeds the 250 KB limit. Please upload a smaller image.');
+    }
+  }
   if (!Number.isFinite(sortOrderNum) || sortOrderNum < 0) {
     throw new Error('Sort order must be a valid non-negative number.');
   }
 
-  return {
+  const validated = {
     name,
     category,
     seatingCapacity,
@@ -53,9 +88,19 @@ export function validateVehicleInput(data) {
     luggageCapacity,
     notes,
     imageUrl,
+    imageDataUrl,
     isActive,
     sortOrder: sortOrderNum,
   };
+
+  const estimatedBytes = estimateFirestoreDocumentBytes(validated);
+  if (estimatedBytes > MAX_SAFE_FIRESTORE_DOC_BYTES) {
+    throw new Error(
+      `Vehicle record size (${Math.round(estimatedBytes / 1024)} KB) exceeds the safe Firestore document limit. Please shorten notes or use a smaller image.`
+    );
+  }
+
+  return validated;
 }
 
 export async function getAllVehicles() {

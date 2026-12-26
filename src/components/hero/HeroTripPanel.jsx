@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Clock } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import Button from '../common/Button';
 import { useSiteData } from '../../context/SiteDataContext';
 import locationRouteIcon from '../../assets/icons/location-route.png';
+import timeIcon from '../../assets/icons/time.png';
 
 const FALLBACK_TRIP_TYPES = [
   'Local City Cab Service',
@@ -80,7 +81,11 @@ export default function HeroTripPanel({ className = '', idPrefix = 'hero' }) {
           </span>
         </div>
         <span className="inline-flex items-center gap-1.5 font-display text-sm font-normal tracking-[0.02em] text-[#000000]">
-          <Clock className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
+          <img
+            src={timeIcon}
+            alt="Confirmed by Travel Desk"
+            className="h-4 w-4 shrink-0 object-contain"
+          />
           Confirmed by Travel Desk
         </span>
       </div>

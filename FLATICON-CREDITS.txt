@@ -90,3 +90,48 @@ Author name: UNRESOLVED
 Author profile URL: UNRESOLVED
 Permanent icon source URL: UNRESOLVED
 Licence type: UNRESOLVED
+
+11.
+Filename: customer-support.png
+Icon name: Support
+Icon ID: 1067566
+Author: Magnific
+Author profile: https://www.flaticon.com/authors/magnific
+Icon source: https://www.flaticon.com/free-icon/support_1067566
+Licence: UNRESOLVED (not yet verified directly on download page)
+
+12.
+Filename: phone-call.png
+Icon name: UNRESOLVED
+Icon ID: UNRESOLVED
+Author name: UNRESOLVED
+Author profile URL: UNRESOLVED
+Permanent icon source URL: UNRESOLVED
+Licence type: UNRESOLVED
+
+13.
+Filename: whatsapp.png
+Icon name: UNRESOLVED
+Icon ID: UNRESOLVED
+Author name: UNRESOLVED
+Author profile URL: UNRESOLVED
+Permanent icon source URL: UNRESOLVED
+Licence type: UNRESOLVED
+
+14.
+Filename: email-mail.png
+Icon name: UNRESOLVED
+Icon ID: UNRESOLVED
+Author name: UNRESOLVED
+Author profile URL: UNRESOLVED
+Permanent icon source URL: UNRESOLVED
+Licence type: UNRESOLVED
+
+15.
+Filename: send-message.png
+Icon name: UNRESOLVED
+Icon ID: UNRESOLVED
+Author name: UNRESOLVED
+Author profile URL: UNRESOLVED
+Permanent icon source URL: UNRESOLVED
+Licence type: UNRESOLVED

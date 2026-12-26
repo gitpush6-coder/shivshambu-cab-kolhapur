@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { Menu, X, Phone, Mail, MapPin, MessageCircle, CalendarCheck, ArrowUpRight } from 'lucide-react';
+import { Menu, X, CalendarCheck, ArrowUpRight } from 'lucide-react';
+import phoneCallIcon from '../../assets/icons/phone-call.png';
+import whatsappIcon from '../../assets/icons/whatsapp.png';
+import emailMailIcon from '../../assets/icons/email-mail.png';
+import locationIcon from '../../assets/icons/location.png';
 import BrandLogo from '../common/BrandLogo';
 import Button from '../common/Button';
 import { useSiteData } from '../../context/SiteDataContext';
@@ -94,7 +98,7 @@ export default function PublicLayout() {
               href={companySettings.primaryPhoneHref}
               className="inline-flex items-center gap-2 rounded-xl border border-transparent px-3 py-2 text-base font-normal text-[#3B0764] hover:border-[#E9E3EF] hover:bg-[#FAF7FC] transition-all"
             >
-              <Phone className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
+              <img src={phoneCallIcon} alt="Call phone" className="h-4 w-4 object-contain" />
               <span>{companySettings.primaryPhone}</span>
             </a>
             {hasWhatsApp && (
@@ -105,7 +109,7 @@ export default function PublicLayout() {
                 aria-label="Chat on WhatsApp"
                 className="inline-flex items-center gap-2 rounded-xl border border-[#E9E3EF] bg-white px-3 py-2 text-base font-normal text-[#3B0764] hover:border-emerald-300 hover:bg-emerald-50/60 transition-all"
               >
-                <MessageCircle className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+                <img src={whatsappIcon} alt="WhatsApp" className="h-4 w-4 object-contain" />
                 <span>WhatsApp</span>
               </a>
             )}
@@ -155,7 +159,7 @@ export default function PublicLayout() {
                 Book a Cab
               </Button>
               <Button href={companySettings.primaryPhoneHref} variant="outline" className="w-full">
-                <Phone className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
+                <img src={phoneCallIcon} alt="Call phone" className="h-4 w-4 object-contain" />
                 Call {companySettings.primaryPhone}
               </Button>
               {hasWhatsApp && (
@@ -167,7 +171,7 @@ export default function PublicLayout() {
                   aria-label="Chat on WhatsApp"
                   className="w-full"
                 >
-                  <MessageCircle className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+                  <img src={whatsappIcon} alt="WhatsApp" className="h-4 w-4 object-contain" />
                   WhatsApp
                 </Button>
               )}
@@ -236,7 +240,11 @@ export default function PublicLayout() {
             </h3>
             <ul className="mt-4 space-y-3.5 text-[15px] text-white">
               <li className="flex items-start gap-2.5">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#F59E0B]" aria-hidden="true" />
+                <img
+                  src={phoneCallIcon}
+                  alt="Phone numbers"
+                  className="mt-0.5 h-4 w-4 shrink-0 object-contain brightness-0 invert"
+                />
                 <div className="flex flex-col gap-1">
                   <a
                     href={companySettings.primaryPhoneHref}
@@ -253,7 +261,11 @@ export default function PublicLayout() {
                 </div>
               </li>
               <li className="flex items-start gap-2.5">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#F59E0B]" aria-hidden="true" />
+                <img
+                  src={emailMailIcon}
+                  alt="Email addresses"
+                  className="mt-0.5 h-4 w-4 shrink-0 object-contain brightness-0 invert"
+                />
                 <div className="flex flex-col gap-1">
                   <a
                     href={companySettings.emailHref}
@@ -270,7 +282,11 @@ export default function PublicLayout() {
                 </div>
               </li>
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#F59E0B]" aria-hidden="true" />
+                <img
+                  src={locationIcon}
+                  alt="Location"
+                  className="mt-0.5 h-4 w-4 shrink-0 object-contain brightness-0 invert"
+                />
                 <span>{companySettings.location}</span>
               </li>
             </ul>
@@ -297,7 +313,7 @@ export default function PublicLayout() {
           href={companySettings.primaryPhoneHref}
           className="flex min-h-[48px] items-center justify-center gap-1.5 px-1 py-3 text-sm font-normal text-[#3B0764] hover:bg-[#FAF7FC] transition-colors"
         >
-          <Phone className="h-4 w-4 shrink-0 text-[#F59E0B]" aria-hidden="true" />
+          <img src={phoneCallIcon} alt="Call phone" className="h-4 w-4 shrink-0 object-contain" />
           <span className="truncate">Call Now</span>
         </a>
         {hasWhatsApp && (
@@ -308,7 +324,7 @@ export default function PublicLayout() {
             aria-label="Chat on WhatsApp"
             className="flex min-h-[48px] items-center justify-center gap-1.5 border-l border-[#E9E3EF] px-1 py-3 text-sm font-normal text-[#3B0764] hover:bg-[#FAF7FC] transition-colors"
           >
-            <MessageCircle className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+            <img src={whatsappIcon} alt="WhatsApp" className="h-4 w-4 shrink-0 object-contain" />
             <span className="truncate">WhatsApp</span>
           </a>
         )}

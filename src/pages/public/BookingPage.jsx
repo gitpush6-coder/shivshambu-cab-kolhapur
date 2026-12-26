@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Phone, Clock, AlertCircle, Mail } from 'lucide-react';
+import { Clock, AlertCircle } from 'lucide-react';
 import Button from '../../components/common/Button';
 import SmartImage from '../../components/common/SmartImage';
 import { useSiteData } from '../../context/SiteDataContext';
@@ -9,6 +9,8 @@ import { BUSINESS_INFO } from '../../utils/constants';
 import { normalizeIndianMobile } from '../../utils/validation';
 import bookingCalendarIcon from '../../assets/icons/booking-calendar.png';
 import safetyShieldIcon from '../../assets/icons/safety-shield.png';
+import phoneCallIcon from '../../assets/icons/phone-call.png';
+import emailMailIcon from '../../assets/icons/email-mail.png';
 
 function getIndiaTodayString() {
   return new Intl.DateTimeFormat('en-CA', {
@@ -239,7 +241,11 @@ export default function BookingPage() {
 
                 <div className="mt-7 flex flex-wrap gap-3">
                   <Button href={BUSINESS_INFO.primaryPhoneHref} size="lg">
-                    <Phone className="h-4 w-4" />
+                    <img
+                    src={phoneCallIcon}
+                    alt="Call phone"
+                    className="h-4 w-4 object-contain brightness-0 invert"
+                  />
                     Call {BUSINESS_INFO.primaryPhone}
                   </Button>
                   <Button variant="outline" size="lg" onClick={() => setSubmitted(false)}>
@@ -617,21 +623,25 @@ export default function BookingPage() {
                       href={companySettings.primaryPhoneHref || BUSINESS_INFO.primaryPhoneHref}
                       className="flex items-center gap-2.5 rounded-xl border border-[#E9E3EF] bg-white px-3.5 py-2.5 hover:border-[#F59E0B] transition-colors"
                     >
-                      <Phone className="h-4 w-4 text-[#F59E0B]" />
+                      <img src={phoneCallIcon} alt="Call phone" className="h-4 w-4 object-contain" />
                       <span>{companySettings.primaryPhone || BUSINESS_INFO.primaryPhone}</span>
                     </a>
                     <a
                       href={companySettings.secondaryPhoneHref || BUSINESS_INFO.secondaryPhoneHref}
                       className="flex items-center gap-2.5 rounded-xl border border-[#E9E3EF] bg-white px-3.5 py-2.5 hover:border-[#F59E0B] transition-colors"
                     >
-                      <Phone className="h-4 w-4 text-[#F59E0B]" />
+                      <img src={phoneCallIcon} alt="Call phone" className="h-4 w-4 object-contain" />
                       <span>{companySettings.secondaryPhone || BUSINESS_INFO.secondaryPhone}</span>
                     </a>
                     <a
                       href={companySettings.emailHref || BUSINESS_INFO.emailHref}
                       className="flex items-center gap-2.5 rounded-xl border border-[#E9E3EF] bg-white px-3.5 py-2.5 hover:border-[#F59E0B] break-all transition-colors"
                     >
-                      <Mail className="h-4 w-4 shrink-0 text-[#F59E0B]" />
+                      <img
+                    src={emailMailIcon}
+                    alt="Email"
+                    className="h-4 w-4 shrink-0 object-contain"
+                  />
                       <span className="truncate">{companySettings.email || BUSINESS_INFO.email}</span>
                     </a>
                   </div>

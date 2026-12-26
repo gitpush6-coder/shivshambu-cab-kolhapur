@@ -1,5 +1,9 @@
 import { useRef, useState } from 'react';
-import { Phone, Mail, Send, AlertCircle, CheckCircle2, MessageCircle } from 'lucide-react';
+import { AlertCircle, CheckCircle2 } from 'lucide-react';
+import phoneCallIcon from '../../assets/icons/phone-call.png';
+import whatsappIcon from '../../assets/icons/whatsapp.png';
+import emailMailIcon from '../../assets/icons/email-mail.png';
+import sendMessageIcon from '../../assets/icons/send-message.png';
 import Button from '../../components/common/Button';
 import SmartImage from '../../components/common/SmartImage';
 import { useSiteData } from '../../context/SiteDataContext';
@@ -146,7 +150,11 @@ export default function ContactPage() {
                 </div>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Button href={companySettings.primaryPhoneHref}>
-                    <Phone className="h-4 w-4" />
+                    <img
+                      src={phoneCallIcon}
+                      alt="Call phone"
+                      className="h-4 w-4 object-contain brightness-0 invert"
+                    />
                     Call {companySettings.primaryPhone}
                   </Button>
                   <Button variant="outline" onClick={() => setSubmitted(false)}>
@@ -287,7 +295,11 @@ export default function ContactPage() {
 
                 <div className="flex justify-end border-t border-[#E9E3EF] pt-5">
                   <Button type="submit" size="lg" disabled={submitting} className="w-full sm:w-auto">
-                    <Send className="h-4 w-4" />
+                    <img
+                      src={sendMessageIcon}
+                      alt="Send enquiry"
+                      className="h-4 w-4 object-contain brightness-0 invert"
+                    />
                     {submitting ? 'Sending Enquiry...' : 'Send Enquiry'}
                   </Button>
                 </div>
@@ -311,7 +323,7 @@ export default function ContactPage() {
               <div className="p-5 sm:p-6">
                 <div className="flex items-start gap-3.5">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF4D6] text-[#F59E0B]">
-                    <Phone className="h-5 w-5" aria-hidden="true" />
+                    <img src={phoneCallIcon} alt="Phone numbers" className="h-5 w-5 object-contain" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <h2 className="font-display text-base font-normal text-[#3B0764]">
@@ -345,7 +357,7 @@ export default function ContactPage() {
                           size="sm"
                           aria-label="Chat on WhatsApp"
                         >
-                          <MessageCircle className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+                          <img src={whatsappIcon} alt="WhatsApp" className="h-4 w-4 object-contain" />
                           Chat on WhatsApp
                         </Button>
                       </div>
@@ -358,7 +370,7 @@ export default function ContactPage() {
               <div className="p-5 sm:p-6">
                 <div className="flex items-start gap-3.5">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF4D6] text-[#F59E0B]">
-                    <Mail className="h-5 w-5" aria-hidden="true" />
+                    <img src={emailMailIcon} alt="Email addresses" className="h-5 w-5 object-contain" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <h2 className="font-display text-base font-normal text-[#3B0764]">
